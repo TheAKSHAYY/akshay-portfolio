@@ -11,8 +11,8 @@ import BackToTop from './components/BackToTop'
 import ScrollProgressBar from './components/ScrollProgressBar'
 import './styles.css'
 import './editorial_lower.css'
-import './evidence_room.css'
 import './portfolio_polish.css'
+import './reading.css'
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero')

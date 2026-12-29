@@ -22,9 +22,9 @@ function TheLastFrameSection() {
     return () => obs.disconnect()
   }, [])
 
-  const handleCopy = (e) => {
+  const handleCopy = async (e) => {
     e.preventDefault()
-    navigator.clipboard.writeText(email)
+    try { await navigator.clipboard.writeText(email) } catch { window.prompt('Copy email address', email); return }
     setCopied(true)
     setTimeout(() => setCopied(false), 2400)
   }
@@ -52,7 +52,7 @@ function TheLastFrameSection() {
       id="contact"
       ref={sectionRef}
       className={`ep-section ep-lastframe-section ${visible ? 'ep-is-visible' : ''}`}
-      aria-label="06 — The Last Frame"
+      aria-label="06 — Contact"
     >
       <div className="ep-grain" aria-hidden="true" />
       <div className="ep-reg-mark ep-reg-tl" aria-hidden="true">◎</div>
@@ -62,23 +62,22 @@ function TheLastFrameSection() {
         <div className="ep-chapter-eyebrow">
           <span className="ep-chapter-num">06</span>
           <span className="ep-chapter-rule" />
-          <span className="ep-chapter-label">THE LAST FRAME</span>
+          <span className="ep-chapter-label">CONTACT</span>
         </div>
 
-        <h2 className="ep-lastframe-headline">
+        <div className="connect-layout">
+        <h2 className="ep-lastframe-headline" aria-label="Let’s connect.">
           <span className="ep-lf-lets">LET'S</span>
-          <br />
-          <span className="ep-lf-build ep-crimson">BUILD.</span>
+          <span className="ep-lf-build ep-crimson">CONNECT.</span>
         </h2>
 
+        <div className="connect-message">
         <p className="ep-lastframe-sub">
-          Project ho, experiment ho, ya koi crazy idea &mdash;
-          let's build it.
-          <span className="ep-lf-devanagari" title="Let's Connect"> [जुड़ते हैं]</span>
+          Working on a Java project or hiring a backend developer? Tell me what you’re building.
         </p>
 
         <a href={`mailto:${email}`} className="ep-lastframe-cta-link" aria-label="Start a conversation">
-          START SOMETHING →
+          Start a conversation ↗
         </a>
 
         <div className="ep-email-block">
@@ -87,8 +86,11 @@ function TheLastFrameSection() {
             <span className="ep-email-arrow">↗</span>
           </a>
           <button type="button" className="ep-email-copy-btn" onClick={handleCopy} aria-label="Copy email address">
-            {copied ? '✓ COPIED' : '⌘ COPY EMAIL'}
+            {copied ? '✓ COPIED' : 'COPY EMAIL'}
           </button>
+        </div>
+
+        </div>
         </div>
 
         <div className="ep-social-grid">
@@ -108,12 +110,12 @@ function TheLastFrameSection() {
           <div className="ep-credits-left">
             <span className="ep-credits-name">AKSHAY SHARMA</span>
             <span className="ep-credits-sep">·</span>
-            <span className="ep-credits-tag">BCA STUDENT · SDE TRAJECTORY</span>
+            <span className="ep-credits-tag">JAVA DEVELOPER</span>
             <span className="ep-credits-sep">·</span>
             <span className="ep-credits-location">INDIA 🇮🇳</span>
           </div>
           <div className="ep-credits-right">
-            <span className="ep-credits-note">Built while learning. Not a finished product.</span>
+            <span className="ep-credits-note">Bareilly, India</span>
           </div>
         </div>
       </div>

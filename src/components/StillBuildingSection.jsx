@@ -46,10 +46,10 @@ function StillBuildingSection() {
 
         <div className="ep-still-body">
           <p className="ep-still-para">
-            This isn't a finished portfolio. It's a living document — updated as new things are built, new systems are understood, and new problems are solved.
+            My current work connects two interests — education and backend development.
           </p>
           <p className="ep-still-para">
-            The next chapter is Spring Boot, advanced DSA patterns, and system design fundamentals. The build never stops.
+            As I work on BCA Gurukul, I’m learning how to organise course data and make it easier for students to find.
           </p>
         </div>
 

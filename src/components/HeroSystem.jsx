@@ -7,12 +7,15 @@ function HeroSystem() {
   const portraitRef = useRef(null)
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const phone = window.matchMedia('(max-width: 767px)')
     let ticking = false
     let cachedHeroHeight = heroRef.current ? heroRef.current.offsetHeight : window.innerHeight || 900
 
     const handleResize = () => {
       if (heroRef.current) {
         cachedHeroHeight = heroRef.current.offsetHeight
+        handleScroll()
       }
     }
     window.addEventListener('resize', handleResize, { passive: true })
@@ -28,14 +31,21 @@ function HeroSystem() {
       }
 
       const progress = Math.min(Math.max(scrollY / heroHeight, 0), 1.2)
-      const textTranslateX = progress * 110
+      const textTranslateX = progress * 62
       const textTranslateY = progress * 30
       const textScale = 1 + progress * 0.02
       const textOpacity = 1 - progress * 0.15
       const portraitTranslateY = progress * 35
       const labelTranslateY = -progress * 25
 
-      if (nameRef.current) {
+      if (nameRef.current && phone.matches) {
+        const fraction = Math.min(1, Math.max(0, scrollY / 145))
+        const eased = fraction * (2 - fraction)
+        nameRef.current.style.setProperty('--name-spread', (1 - eased) * 9 + 'vw')
+        nameRef.current.style.setProperty('--name-drift', Math.min(Math.max(scrollY, 0), 145) * 1.08 + 'px')
+        nameRef.current.style.opacity = '1'
+        heroRef.current.style.setProperty('--role-opacity', Math.max(0, 1 - scrollY / 45))
+      } else if (nameRef.current) {
         nameRef.current.style.transform = `translate3d(${textTranslateX}px, ${textTranslateY}px, 0) scale(${textScale})`
         nameRef.current.style.opacity = textOpacity
       }
@@ -50,6 +60,7 @@ function HeroSystem() {
     }
 
     const handleScroll = () => {
+      if (window.scrollY > cachedHeroHeight * 1.25) return
       if (!ticking) {
         window.requestAnimationFrame(updateTransforms)
         ticking = true
@@ -67,6 +78,7 @@ function HeroSystem() {
 
   return (
     <section id="hero" ref={heroRef} className="cinematic-hero" aria-label="Hero poster — Akshay Sharma">
+      <h1 className="profile-name">Akshay Sharma — Java Developer</h1>
       {/* 1. DUAL VERTICAL SPLIT BACKGROUND CANVAS (CLEAN & MINIMAL) */}
       <div className="hero-split-background" aria-hidden="true">
         {/* Left Side: Near-Black #080808 */}
@@ -128,31 +140,22 @@ function HeroSystem() {
       >
         {/* TOP LEFT: DISCIPLINE & ROLE CLASSIFICATION */}
         <div className="editorial-meta-box top-left-refined">
-          <span className="category-sub-tag hero-meta-strong">// SOFTWARE DEVELOPER</span>
-          <span className="role-focus-tag hero-role-strong">JAVA &bull; BACKEND &bull; DSA</span>
+          <span className="category-sub-tag hero-meta-strong">JAVA DEVELOPER</span>
+          <span className="role-focus-tag hero-role-strong">BACKEND &bull; SQL</span>
           <div className="red-accent-dash-line" />
         </div>
 
-        {/* MID RIGHT: CLEAN MINIMAL VERTICAL TECH LIST */}
         <div className="editorial-meta-box mid-right-refined">
-          <span className="tech-vertical-label">
-            JAVA <span className="vintage-script-badge-clean" title="Jaवा Core">Jaवा</span>
-          </span>
-          <span className="tech-vertical-label">DSA</span>
-          <span className="tech-vertical-label">BACKEND</span>
-          <span className="tech-vertical-label">SPRING</span>
-          <span className="tech-vertical-label">SQL</span>
-          <span className="tech-vertical-label">
-            GITHUB <span className="vintage-script-badge-clean" title="Gitहब">Gitहब</span>
-          </span>
+          <a className="tech-vertical-label" href="https://github.com/TheAKSHAYY">GITHUB ↗</a>
+          <a className="tech-vertical-label" href="https://xrounder.in/">XROUNDER ↗</a>
         </div>
 
         {/* BOTTOM LEFT: MINIMAL EDITORIAL STATEMENT */}
         <div className="editorial-meta-box bottom-left-refined">
           <p className="clean-hero-quote">
-            &ldquo;A better version of me is always in progress.&rdquo;
+            I build tools for students and creators.
           </p>
-          <span className="location-badge">UP, BAREILLY &middot; INDIA</span>
+          <span className="location-badge">BAREILLY &middot; INDIA</span>
         </div>
       </div>
 
@@ -177,7 +180,7 @@ function HeroSystem() {
       </div>
 
       {/* 6. BOTTOM SCROLL INDICATOR */}
-      <div className="hero-scroll-indicator" aria-hidden="true">
+      <div className="hero-scroll-indicator">
         <a href="#about" className="scroll-prompt-link" aria-label="Scroll to explore">
           <span className="scroll-arrow-line" />
           <span className="scroll-text">SCROLL TO EXPLORE &darr;</span>

@@ -22,7 +22,7 @@ const devLog = [
     title: 'XROUNDER',
     status: 'SHIPPED', statusClass: 'ep-log-shipping',
     headline: 'Built a learning platform for BCA students.',
-    body: 'XRounder shipped to production on Vercel. An all-in-one learning platform for BCA students — semester-wise content, notes, quizzes, previous papers, and exam prep. React + Supabase. Live and growing.',
+    body: 'I used React and Supabase to organise notes, quizzes and past papers by semester.',
     tag: 'shipped',
   },
   {
@@ -38,7 +38,7 @@ const devLog = [
     title: 'DSA — DAILY PRACTICE',
     status: 'IN PROGRESS', statusClass: 'ep-log-progress',
     headline: 'Arrays. Sorting. Two Pointers.',
-    body: 'Grinding LeetCode & HackerRank daily. Arrays, ArrayList, sorting algorithms, Two Pointers, Two Sum. Building algorithmic intuition one problem at a time.',
+    body: 'I compare solutions on LeetCode and HackerRank to see how they trade memory for speed.',
     tag: 'in progress', devanagari: '[एल्गोरिदम · अभ्यास]',
   },
   {
@@ -46,7 +46,7 @@ const devLog = [
     title: 'NEXT',
     status: 'NEXT', statusClass: 'ep-log-next',
     headline: 'Deepening Java, Spring Boot, DSA and backend development.',
-    body: 'Spring Boot, advanced DSA patterns, system design fundamentals. The build never stops. Professional software engineer — that\'s where this log is headed.',
+    body: 'I’m working on REST endpoints, database queries and the design of small backend services.',
     tag: 'next',
   },
 ]
@@ -176,7 +176,7 @@ function DevLogSection() {
           THE<br /><span className="ep-crimson">TIMELINE.</span>
         </h2>
         <p className="ep-devlog-lead">
-          Not a highlight reel — a rough chronological log of where this started and where it's headed.
+          From my first Java programs to tools for students and creators.
         </p>
       </div>
 

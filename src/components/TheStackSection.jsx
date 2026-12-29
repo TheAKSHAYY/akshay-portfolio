@@ -8,7 +8,7 @@ const skillGroups = [
     items: [
       {
         id: 'java', name: 'JAVA', tag: 'PRIMARY LANGUAGE', role: 'Core Focus',
-        description: 'Vehicle for deep backend engineering. OOP architecture, JVM internals, Collections, Exception handling, JDBC, and high-reliability server code.',
+        description: 'I used Java Swing and JDBC to build a volunteer scheduling app backed by MySQL.',
         topics: ['OOP — Polymorphism, Abstraction, Encapsulation', 'Collections — HashMap, ArrayList, HashSet', 'JVM Memory & Garbage Collection', 'JDBC & Backend Persistence'],
       },
       {
@@ -30,7 +30,7 @@ const skillGroups = [
     items: [
       {
         id: 'spring-boot', name: 'SPRING BOOT', tag: 'ENTERPRISE BACKEND', role: 'Active Learning',
-        description: 'Modern microservices and RESTful backends. Dependency Injection, Spring MVC, Spring Data JPA, application configuration, and filter chains.',
+        description: 'I’m learning to build REST endpoints and connect them to a database with Spring Data JPA.',
         topics: ['Inversion of Control (IoC) & DI', 'RESTful API Design & Controllers', 'Spring Data JPA & ORM', 'Security & Filter Chains'],
       },
       {
@@ -47,7 +47,7 @@ const skillGroups = [
     items: [
       {
         id: 'dsa', name: 'DSA', tag: 'DATA STRUCTURES · ALGORITHMS', role: 'Daily Practice',
-        description: 'Rigorous algorithmic problem solving on LeetCode & HackerRank. Time/Space Complexity analysis, two pointers, recursion, and core data structures.',
+        description: 'I practise on LeetCode and HackerRank, comparing how much time and memory each solution needs.',
         topics: ['Arrays, Strings & Two Pointers', 'Sliding Window & Hashing', 'Linked Lists, Stacks & Queues', 'Time Complexity (Big-O Analysis)'],
         devanagari: 'डीएसए',
       },
@@ -137,7 +137,7 @@ function TheStackSection() {
       id="skills"
       ref={sectionRef}
       className={`ep-section ep-stack-section ${sectionVisible ? 'ep-is-visible' : ''}`}
-      aria-label="03 — The Stack"
+      aria-label="03 — Skills"
     >
       <div className="ep-grain" aria-hidden="true" />
 
@@ -145,20 +145,18 @@ function TheStackSection() {
         <div className="ep-chapter-eyebrow">
           <span className="ep-chapter-num">03</span>
           <span className="ep-chapter-rule" />
-          <span className="ep-chapter-label">THE STACK</span>
+          <span className="ep-chapter-label">TECHNICAL SKILLS</span>
         </div>
         <h2 className="ep-stack-mega-title">
-          <span>THE</span>
-          <br />
-          <span className="ep-crimson">STACK.</span>
+          <span>THE</span><br /><span className="ep-crimson">STACK.</span>
         </h2>
         <p className="ep-stack-lead">
-          Core technologies, foundational languages, and architectural tools.
+          Select a skill to see how I use it and what I’m learning.
           <span className="ep-stack-lead-hint"></span>
         </p>
       </div>
 
-      <div className="ep-stack-grouped" role="list">
+      <div className="ep-stack-grouped" >
         {skillGroups.map((group, gIdx) => (
           <div
             key={group.id}
@@ -182,7 +180,7 @@ function TheStackSection() {
                     key={item.id}
                     className={`ep-stack-row ${isOpen ? 'ep-stack-row-open' : ''}`}
                     onClick={() => toggle(item.id)}
-                    role="listitem"
+                    role="button"
                     tabIndex={0}
                     onKeyDown={e => {
                       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(item.id) }
@@ -190,7 +188,7 @@ function TheStackSection() {
                     aria-expanded={isOpen}
                   >
                     <div className="ep-stack-row-head">
-                      <div className="ep-stack-row-identity">
+                      <div className="ep-stack-row-identity" data-tech={item.id}>
                         <span className="ep-stack-row-name">
                           {item.name}
                           {item.devanagari && (
@@ -201,9 +199,9 @@ function TheStackSection() {
                       </div>
                       <div className="ep-stack-row-right">
                         <span className="ep-stack-row-role">{item.role}</span>
-                        <span className="ep-stack-toggle">{isOpen ? '−' : '+'}</span>
+                        <span className="ep-stack-toggle">+</span>
                       </div>
-                      <span className="ep-stack-toggle ep-stack-toggle-mobile">{isOpen ? '−' : '+'}</span>
+                      <span className="ep-stack-toggle ep-stack-toggle-mobile">+</span>
                     </div>
 
                     <div className="ep-stack-accent-line" />
@@ -231,7 +229,7 @@ function TheStackSection() {
 
       <div className="ep-section-rule" aria-hidden="true">
         <span className="ep-rule-line" />
-        <span className="ep-rule-text">10 TECHNOLOGIES · COUNTING </span>
+        <span className="ep-rule-text"></span>
         <span className="ep-rule-line" />
       </div>
     </section>

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 
 function ThePersonSection() {
   const sectionRef = useRef(null)
+  const headlineRef = useRef(null)
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
@@ -16,7 +17,16 @@ function ThePersonSection() {
       { threshold: 0.08 }
     )
     obs.observe(sectionRef.current)
-    return () => obs.disconnect()
+    const headline = headlineRef.current
+    const reveal = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio >= 0.18) headline.classList.add('is-reading')
+      else if (!entry.isIntersecting) headline.classList.remove('is-reading')
+    }, { threshold: [0, 0.18] })
+    reveal.observe(headline)
+    return () => {
+      obs.disconnect()
+      reveal.disconnect()
+    }
   }, [])
 
   return (
@@ -39,12 +49,10 @@ function ThePersonSection() {
             <span className="ep-chapter-label">THE PERSON</span>
           </div>
 
-          <h2 className="ep-person-headline">
-            <span className="ep-headline-not">NOT</span>
-            <br />
-            <span className="ep-headline-just">JUST</span>
-            <br />
-            <span className="ep-headline-code">CODE.</span>
+          <h2 ref={headlineRef} className="ep-person-headline" aria-label="Not just code.">
+            <span className="ep-headline-not" data-word="NOT">NOT</span>
+            <span className="ep-headline-just" data-word="JUST">JUST</span>
+            <span className="ep-headline-code" data-word="CODE.">CODE.</span>
           </h2>
 
           <div className="ep-archival-strip">
@@ -53,36 +61,31 @@ function ThePersonSection() {
             <span className="ep-strip-item">BCA STUDENT</span>
             <span className="ep-strip-sep">·</span>
             <span className="ep-strip-item">INDIA</span>
-            <span className="ep-strip-sep">·</span>
-            <span className="ep-strip-item ep-strip-devanagari" title="Code se Kahani"></span>
           </div>
         </div>
 
         <div className="ep-person-right">
           <p className="ep-person-pull-quote">
-            "I got into programming because I wanted to understand how software actually works — not just how to use it."
+            “I like knowing what happens between a click and the answer on the screen.”
           </p>
 
           <div className="ep-person-bio-cols">
             <p className="ep-person-body">
-              Right now that means going deep into <strong>Java</strong>, grinding through <strong>DSA</strong> on LeetCode &amp; HackerRank, and figuring out <strong>backend engineering</strong> one layer at a time. I learn best when I have something to build.
+              I’m a third-year BCA student in Bareilly. My favourite part of building software is working out how to store, query and serve the data behind it.
             </p>
             <p className="ep-person-body">
-              The goal is clear: become a capable, thoughtful <strong>software developer / SDE</strong> who writes reliable code and builds things people actually use. Always a project open on the screen.
+              I built <a href="https://xrounder.in/">XRounder ↗</a> so BCA students can choose their semester and find the right notes, quizzes and past papers in one place.
             </p>
-            <p className="ep-person-hinglish" title="Not just code. I turn ideas into reality.">
-              BCA 3rd  YEAR  <br />
 
-                    </p>
           </div>
 
           <div className="ep-focus-block">
-            <span className="ep-focus-label">// CURRENTLY FOCUSED ON</span>
+            <span className="ep-focus-label">// CURRENTLY</span>
             <ul className="ep-focus-list">
-              <li><span className="ep-focus-bullet">—</span> Deepening Java fundamentals &amp; OOP</li>
-              <li><span className="ep-focus-bullet">—</span> Daily DSA practice on LeetCode &amp; HackerRank</li>
-              <li><span className="ep-focus-bullet">—</span> Learning SQL &amp; backend systems</li>
-              <li><span className="ep-focus-bullet">—</span> Shipping XRounder &amp; BCA Gurukul</li>
+              <li><span className="ep-focus-bullet">—</span> Learning to build REST APIs with Java and Spring Boot</li>
+              <li><span className="ep-focus-bullet">—</span> Practising DSA and comparing solutions for speed and memory use</li>
+              <li><span className="ep-focus-bullet">—</span> Exploring how databases and APIs fit together in system design</li>
+              <li><span className="ep-focus-bullet">—</span> Building the BCA Gurukul app</li>
             </ul>
           </div>
 
@@ -96,7 +99,7 @@ function ThePersonSection() {
 
       <div className="ep-section-rule" aria-hidden="true">
         <span className="ep-rule-line" />
-        <span className="ep-rule-text">BCA TO SDE · STILL LOADING ·</span>
+        <span className="ep-rule-text">BAREILLY · INDIA</span>
         <span className="ep-rule-line" />
       </div>
     </section>

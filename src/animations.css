@@ -233,62 +233,55 @@
    01 / THE PERSON — Enhanced Animations
 ───────────────────────────────────────────────────── */
 
-/* Massive headline — line-by-line staggered reveal */
-.ep-headline-not,
-.ep-headline-just,
-.ep-headline-code {
-  display: block;
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+/* Trigger the type reveal when the headline itself enters the viewport. */
+.ep-person-headline .ep-headline-just {
+  color: #aaa6a0;
+  --word-delay: 140ms;
+}
+.ep-person-headline .ep-headline-code { --word-delay: 290ms; }
+
+@keyframes poster-word {
+  from {
+    opacity: 0;
+    transform: translate3d(0, .36em, 0) skewY(4deg);
+    clip-path: inset(-20% -20% 110% -20%);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(-30% -25% -30% -25%);
+  }
 }
 
-.ep-is-visible .ep-headline-not {
-  opacity: 1; transform: none; transition-delay: 0s;
-}
-.ep-is-visible .ep-headline-just {
-  opacity: 0.35; transform: none; transition-delay: 0.07s;
-}
-.ep-is-visible .ep-headline-code {
-  opacity: 1; transform: none; transition-delay: 0.14s;
+@media (prefers-reduced-motion: no-preference) {
+  .ep-person-headline.is-reading > span {
+    transform-origin: left bottom;
+    animation: poster-word 740ms cubic-bezier(.2,.78,.16,1) var(--word-delay, 0ms) backwards;
+  }
 }
 
-/* Glitch effect on headline hover */
-.ep-person-headline {
+/* Run the original split-channel glitch on the hovered word only. */
+.ep-person-headline > span {
   position: relative;
-  cursor: default;
+  width: fit-content;
 }
-
-.ep-headline-code {
-  position: relative;
-}
-
-.ep-headline-code::before,
-.ep-headline-code::after {
-  content: 'CODE.';
-  position: absolute;
-  left: 0; top: 0;
-  font-family: var(--font-serif, 'Bodoni Moda', serif);
-  font-size: inherit;
-  font-weight: 900;
-  font-style: italic;
-  line-height: inherit;
-  letter-spacing: inherit;
-  pointer-events: none;
-  opacity: 0;
-}
-
-.ep-headline-code::before { color: #ff2244; }
-.ep-headline-code::after  { color: #00d4ff; mix-blend-mode: screen; }
-
-.ep-person-headline:hover .ep-headline-code::before {
-  opacity: 0.7;
-  animation: ep-glitch-1 0.4s steps(1) both;
-}
-.ep-person-headline:hover .ep-headline-code::after {
-  opacity: 0.5;
-  animation: ep-glitch-2 0.4s steps(1) both;
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.ep-person-headline, #work-title) > [data-word]:hover::before,
+  :is(.ep-person-headline, #work-title) > [data-word]:hover::after {
+    content: attr(data-word);
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    color: #ff2244;
+    opacity: .7;
+    animation: ep-glitch-1 .4s steps(1) both;
+  }
+  :is(.ep-person-headline, #work-title) > [data-word]:hover::after {
+    color: #00d4ff;
+    mix-blend-mode: screen;
+    opacity: .5;
+    animation-name: ep-glitch-2;
+  }
 }
 
 /* Archival strip — scan-in animation */
@@ -916,7 +909,7 @@
 
 .ep-lf-build::before,
 .ep-lf-build::after {
-  content: 'BUILD.';
+  content: 'CONNECT.';
   position: absolute;
   left: 0;
   font-family: var(--font-serif, 'Bodoni Moda', serif);

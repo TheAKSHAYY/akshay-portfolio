@@ -4,10 +4,10 @@ function SystemNavbar({ activeSection = 'hero' }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const navItems = [
-    { id: 'about', label: 'THE PERSON' },
+    { id: 'about', label: 'ABOUT' },
     { id: 'projects', label: 'WORK' },
-    { id: 'skills', label: 'STACK' },
-    { id: 'journey', label: 'LOG' },
+    { id: 'skills', label: 'SKILLS' },
+    { id: 'journey', label: 'JOURNEY' },
     { id: 'contact', label: 'CONTACT' },
   ]
 
@@ -46,7 +46,7 @@ function SystemNavbar({ activeSection = 'hero' }) {
             type="button"
             className="navbar-burger-minimal"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen} aria-label="Toggle navigation menu"
           >
             <span />
             <span />

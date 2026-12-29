@@ -1,0 +1,106 @@
+.profile-name { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+:where(a,button,[tabindex]):focus-visible { outline:3px solid #ff636d; outline-offset:5px; }
+#about,#skills,#journey,#contact { scroll-margin-top:70px; }
+#hero .mid-right-refined a { pointer-events:auto; padding:.65rem 0; text-decoration:none; }
+.ep-section :is(.ep-person-body,.ep-log-body,.ep-stack-desc,.ep-social-note,.ep-still-para,.ep-devlog-lead,.ep-stack-lead,.ep-lastframe-sub) {
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  font-size:clamp(1rem,1.2vw,1.125rem);
+  line-height:1.7;
+  color:#d4d1ca;
+  max-width:60ch;
+  text-wrap:pretty;
+}
+.ep-section :is(.ep-log-headline,.ep-person-pull-quote) {color:#f1eee6; text-wrap:pretty;}
+.ep-section .ep-log-headline {font-size:clamp(1.1rem,1.5vw,1.35rem);line-height:1.45}
+.ep-section :is(.ep-chapter-label,.ep-focus-label,.ep-currently-label,.ep-log-step,.ep-stack-row-tag,.ep-group-label-text,.ep-social-handle,.ep-credits-note,.ep-rule-text) {color:#c2bfb8;font-size:clamp(.76rem,.88vw,.88rem);letter-spacing:.1em}
+.ep-section :is(.ep-chapter-num,.ep-log-year,.ep-focus-bullet,.ep-person-body a,.ep-person-body strong,.ep-group-num) {color:#ff737a}
+.ep-section .ep-person-body a {text-underline-offset:4px}
+.ep-section :is(.ep-crimson,.ep-headline-code,.ep-lf-build) {color:#e03944}
+.ep-section .ep-focus-list li {font-size:1rem;line-height:1.65;color:#d4d1ca}
+.ep-section .ep-log-content {gap:.8rem}
+.ep-section .ep-stack-row {min-height:48px}
+@keyframes ink-line {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+@keyframes ink-in {from {opacity:0; translate:0 14px} to {opacity:1;translate:0 0}}
+@keyframes ink-title {from {clip-path:inset(0 0 105% 0)} to {clip-path:inset(-10% -12% -15% -12%)}}
+@media(prefers-reduced-motion:no-preference) {
+  .ep-section:is(.ep-is-visible,.ep-visible) .ep-chapter-rule {transform-origin:left; animation:ink-line .8s cubic-bezier(.2,.8,.2,1) both}
+  .ep-entry-revealed .ep-log-title {animation:ink-title .65s cubic-bezier(.2,.8,.2,1) backwards}
+  .ep-entry-revealed .ep-log-body,.ep-stack-drawer {animation:ink-in .42s .08s ease-out backwards}
+  .ep-visible .ep-currently-item {animation:ink-in .55s ease-out backwards}
+  .ep-visible .ep-currently-item:nth-child(2) {animation-delay:.08s}
+  .ep-visible .ep-currently-item:nth-child(3) {animation-delay:.16s}
+  .ep-visible .ep-currently-item:nth-child(4) {animation-delay:.24s}
+  #hero .mid-right-refined a {transition:translate .25s ease}
+  #hero .mid-right-refined a:hover {translate:-6px 0}
+}
+@media(prefers-reduced-motion:reduce) {
+  html,body {scroll-behavior:auto!important}
+  *,*::before,*::after {animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@media(max-width:600px) {
+  #journey .ep-devlog-title, #journey .ep-devlog-title .ep-crimson { font-size:11.8vw; }
+}
+
+/* Keep the two lines inside the mobile poster as they converge. */
+@media (max-width:767px) {
+  #hero .giant-name-row {align-items:center;padding:0;gap:0}
+  #hero .name-word-block {width:max-content;max-width:none;margin:0;text-align:center}
+  #hero .name-word-block .giant-word {max-width:none;font-size:min(13.3vw,4.65rem)!important}
+  #hero .inseen-easter-egg {display:none}
+}
+@media (max-width:767px) and (prefers-reduced-motion:no-preference) {
+  #hero .akshay-block {translate:calc(-1 * var(--name-spread,9vw)) var(--name-drift,0px)}
+  #hero .sharma-block {translate:var(--name-spread,9vw) var(--name-drift,0px)}
+  #hero .top-left-refined {opacity:var(--role-opacity,1)!important}
+}
+#skills .ep-stack-toggle {border:1px solid #ffffff40;border-radius:50%;width:2rem;height:2rem;line-height:1.8rem;text-align:center;color:#f1f0eb}
+#skills .ep-stack-row-open .ep-stack-toggle {background:#ac1624;border-color:#ac1624;transform:rotate(45deg)}
+#skills .ep-stack-row-identity {position:relative;padding-left:1.15rem}
+#skills .ep-stack-row-identity::before {content:"";position:absolute;left:0;top:7%;bottom:7%;width:2px;background:#ff6270;transform:scaleY(.22);transition:transform .4s}
+#skills .ep-stack-row:is(:hover,:focus-visible,.ep-stack-row-open) .ep-stack-row-identity::before {transform:scaleY(1)}
+#skills .ep-stack-row-role {font-size:.76rem;letter-spacing:.08em}
+@keyframes chapter-enter {from{translate:0 26px;clip-path:inset(0 0 85% 0)}to{translate:none;clip-path:inset(-15%)}}
+@keyframes section-rule {from{scale:0 1}to{scale:1 1}}
+@keyframes year-light {0%,100%{color:#c5bdb8}45%,60%{color:#ff6874;text-shadow:0 0 16px #dc152455}}
+@media(prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    #work-title,.ep-stack-mega-title,.ep-devlog-title,.ep-still-headline,.ep-lastframe-headline {
+      animation:chapter-enter linear backwards;
+      animation-timeline:view();
+      animation-range:entry 0% entry 70%;
+    }
+    .ep-group-divider,.work-head .ep-chapter-rule {
+      transform-origin:left;
+      animation:section-rule linear backwards;
+      animation-timeline:view();
+      animation-range:entry 0% cover 28%;
+    }
+    #journey .ep-log-year {
+      animation:year-light linear both;
+      animation-timeline:view();
+    }
+  }
+}
+
+/* Keep the scroll indicator in sync with native scrolling. */
+@keyframes read-page {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@supports (animation-timeline:scroll()) {
+  .reading-progress {animation:read-page linear both;animation-timeline:scroll(root block)}
+}
+.cinematic-sticky-navbar {backdrop-filter:blur(5px);background:rgba(8,8,8,.94)}
+#contact .connect-layout {display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:5vw;margin:3rem 0 4rem}
+#contact .ep-lf-lets,#contact .ep-lf-build {font-size:min(8vw,8.8rem);line-height:1.02;letter-spacing:-.055em;width:fit-content}
+#contact .ep-lf-lets {color:#f1f0eb}
+#contact .ep-lastframe-headline,#contact .ep-email-block {margin:0}
+#contact .connect-message {min-width:0}
+#contact .ep-lastframe-sub {font-size:clamp(1.07rem,1.45vw,1.45rem);line-height:1.5;max-width:35ch;margin-bottom:1.5rem;text-wrap:pretty}
+#contact .ep-lastframe-cta-link {font:700 1rem var(--font-sans);padding:1rem 1.4rem;letter-spacing:0;text-transform:none;margin:0 0 1.6rem;background:#ab1421;color:white}
+#contact .ep-lastframe-cta-link:hover {background:#f1f0eb;color:#111}
+#contact .ep-email-block {gap:.8rem;padding:1rem 0}
+#contact .ep-email-link {min-width:0;gap:.3rem}
+#contact .ep-email-addr {font-size:clamp(.8rem,1.05vw,1rem);overflow-wrap:anywhere}
+#contact .ep-email-copy-btn {min-height:42px;color:#eee;padding:.5rem .8rem}
+@media(max-width:900px){
+  #contact .connect-layout {grid-template-columns:1fr;gap:2rem;margin:2rem 0}
+  #contact .ep-lf-lets,#contact .ep-lf-build {font-size:14vw}
+}

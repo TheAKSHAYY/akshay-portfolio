@@ -7,6 +7,7 @@ function ScrollProgressBar() {
     const bar = barRef.current
     if (!bar) return
 
+    if (CSS.supports("animation-timeline: scroll()")) return
     let ticking = false
 
     const update = () => {
@@ -32,6 +33,7 @@ function ScrollProgressBar() {
 
   return (
     <div
+      className="reading-progress"
       ref={barRef}
       aria-hidden="true"
       style={{
