@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import SystemNavbar from './components/SystemNavbar'
 import HeroSystem from './components/HeroSystem'
 import ThePersonSection from './components/ThePersonSection'
@@ -7,80 +7,63 @@ import TheStackSection from './components/TheStackSection'
 import DevLogSection from './components/DevLogSection'
 import StillBuildingSection from './components/StillBuildingSection'
 import TheLastFrameSection from './components/TheLastFrameSection'
-import BackToTop from './components/BackToTop'
 import ScrollProgressBar from './components/ScrollProgressBar'
 import './styles.css'
-import './editorial_lower.css'
-import './portfolio_polish.css'
-import './reading.css'
+
+const sections = [
+  { id: 'about', label: 'About' },
+  { id: 'projects', label: 'Work' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'journey', label: 'Journey' },
+  { id: 'focus', label: 'Focus' },
+  { id: 'contact', label: 'Contact' },
+]
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero')
-  const [showStickyNav, setShowStickyNav] = useState(false)
-  const [showBackToTop, setShowBackToTop] = useState(false)
-  const stickyNavRef = useRef(false)
-  const backToTopRef = useRef(false)
+  const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    // 1. IntersectionObserver for active section tracking (zero forced reflow, zero offsetTop reads)
-    const sectionIds = ['hero', 'about', 'projects', 'skills', 'journey', 'contact']
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id)
-          }
-        })
-      },
-      {
-        rootMargin: '-20% 0px -60% 0px',
-        threshold: 0,
-      }
-    )
-
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
-    })
-
-    // 2. Single unified throttled scroll check for sticky navbar and back to top
-    let ticking = false
-    const handleScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const scrollY = window.scrollY
-          const isSticky = scrollY > 120
-          const isBackToTop = scrollY > 450
-
-          if (isSticky !== stickyNavRef.current) {
-            stickyNavRef.current = isSticky
-            setShowStickyNav(isSticky)
-          }
-          if (isBackToTop !== backToTopRef.current) {
-            backToTopRef.current = isBackToTop
-            setShowBackToTop(isBackToTop)
-          }
-          ticking = false
-        })
-        ticking = true
-      }
+    const chapters = sections.map(({ id }) => document.getElementById(id))
+    let positions = []
+    let frame
+    const update = () => {
+      frame = null
+      const y = window.scrollY
+      const atEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 2
+      const chapter = positions.findLast(item => item.top <= y + window.innerHeight * .25)
+      setActiveSection(atEnd ? 'contact' : chapter?.id ?? 'hero')
+      setScrolled(y > 56)
     }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    // Recompute after font loads, rotating the screen or expanding a skill.
+    const measure = () => {
+      positions = chapters.map(el => ({ id: el.id, top: el.getBoundingClientRect().top + window.scrollY }))
+      onScroll()
+    }
+    const sizes = new ResizeObserver(measure)
+    chapters.forEach(el => sizes.observe(el))
+    sizes.observe(document.getElementById('hero'))
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', measure)
+    measure()
 
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    handleScroll()
-
+    const target = chapters.find(el => '#' + el.id === location.hash)
+    if (target && window.scrollY === 0) target.scrollIntoView({ behavior: 'instant' })
     return () => {
-      observer.disconnect()
-      window.removeEventListener('scroll', handleScroll)
+      sizes.disconnect()
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', measure)
+      cancelAnimationFrame(frame)
     }
   }, [])
 
   return (
     <div className="sde-portfolio-app">
       <ScrollProgressBar />
-
-      {showStickyNav && <SystemNavbar activeSection={activeSection} />}
-
+      <SystemNavbar items={sections} activeSection={activeSection} scrolled={scrolled} />
       <main className="sde-main-content">
         <HeroSystem />
         <ThePersonSection />
@@ -89,9 +72,7 @@ export default function App() {
         <DevLogSection />
         <StillBuildingSection />
       </main>
-
       <TheLastFrameSection />
-      <BackToTop visible={showBackToTop} />
     </div>
   )
 }

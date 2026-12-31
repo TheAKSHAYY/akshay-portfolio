@@ -1,0 +1,229 @@
+.post-office {
+  --straw: #f6e6c9;
+  --scarlet: #a82418;
+  --postal-ink: #2c211c;
+  position: relative;
+  background: #0a0909;
+  overflow: clip;
+}
+.post-inner {
+  position: relative;
+  z-index: 2;
+  width: min(88%, 1376px);
+  margin: auto;
+  padding-top: clamp(3rem, 7svh, 6rem);
+}
+.post-heading, .post-heading > span, .post-footer, .post-footer nav, .post-mail, .post-email, .post-email button, .flip-note {
+  display: flex;
+  align-items: center;
+}
+.post-heading, .post-footer {
+  justify-content: space-between;
+  gap: 1rem;
+  text-transform: uppercase;
+  font: 600 clamp(.74rem, .92vw, .92rem)/1.45 var(--font-mono);
+  letter-spacing: .1em;
+  color: #d1ccc3;
+}
+.post-heading > span { gap: 1rem; }
+.post-heading > span:first-child { color: #ff737a; }
+.post-heading i { width: 40px; height: 1px; background: #ffffff55; }
+.post-heading .post-time { gap: .65rem; }
+.post-time span { color: #ff737a; }
+.post-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 5%;
+  padding-block: clamp(3.25rem, 6vw, 6.5rem) clamp(3.75rem, 7vw, 7rem);
+}
+.post-invite { min-width: 0; }
+.post-invite h2 {
+  font: 900 italic min(8.15vw, 8rem)/.98 var(--font-serif);
+  font-variation-settings: 'opsz' 16;
+  letter-spacing: -.034em;
+  text-transform: uppercase;
+  -webkit-text-stroke: .008em;
+}
+.post-invite em { display: block; width: fit-content; color: #ee4148; }
+.post-invite p {
+  margin-block: clamp(1.4rem, 2.1vw, 2.3rem) 1.7rem;
+  max-width: 36ch;
+  color: #d9d6cd;
+  font: 500 clamp(1rem, 1.4vw, 1.3rem)/1.55 var(--font-sans);
+  text-wrap: pretty;
+}
+.post-mail {
+  gap: .85rem;
+  width: fit-content;
+  background: #b41522;
+  color: white;
+  padding: .9rem 1.6rem;
+  font: 700 1rem/1.5 var(--font-sans);
+  border-radius: .2rem;
+  transition: background .2s, color .2s;
+}
+.post-mail:hover, .post-mail:focus-visible { background: var(--straw); color: var(--postal-ink); }
+.post-email {
+  flex-wrap: wrap;
+  gap: 1rem clamp(1.2rem, 2vw, 2.5rem);
+}
+.copy-mail { gap: .6rem; min-height: 44px; font: 500 .92rem/1.5 var(--font-mono); }
+.post-email input {
+  background: #191713;
+  color: var(--straw);
+  padding: .65rem;
+  border: 1px solid #ffffff50;
+  width: min(100%, 35ch);
+  min-width: 0;
+  font: 500 1rem/1.5 var(--font-mono);
+}
+.copy-mail:hover, .post-footer a:hover, .flip-note:hover { color: #ff8589; }
+.post-footer { border-top: 1px solid #ffffff33; padding-block: 1.5rem; }
+.post-footer > span { font: 600 2rem/1.2 var(--font-script); text-transform: none; letter-spacing: 0; }
+.post-footer nav { gap: clamp(1rem, 3vw, 3.5rem); }
+.post-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* The whole illustrated face and the caption share one keyboard control. */
+.postcard { position: relative; container-type: inline-size; min-width: 0; display: flex; flex-direction: column; }
+.postcard-stage { order: -1; perspective: 1500px; }
+.postcard-paper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.48;
+  transform-style: preserve-3d;
+  transform: rotateZ(4deg);
+  min-height: 0;
+  transition: transform .78s cubic-bezier(.2,.72,.21,1), min-height .5s ease;
+}
+.postcard[data-writing=true] .postcard-paper { transform: rotateY(180deg); }
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  color: var(--postal-ink);
+  text-align: left;
+  background: var(--straw);
+  box-shadow: 0 2px 0 #b4a991, 0 18px 38px #0006;
+}
+.postcard-front { padding: 2cqi; pointer-events: none; }
+.print { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.print img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.print span { position: absolute; text-align: center; color: var(--postal-ink); }
+.greetings { font: 650 5.1cqi/1 var(--font-script); top: 5%; left: 14%; width: 38%; transform: rotate(-5deg); }
+.print .city {
+  top: 14%; left: 9%; width: 48%;
+  font: 900 8.6cqi/1.08 var(--font-serif);
+  letter-spacing: -.055em;
+  text-transform: uppercase;
+  color: var(--scarlet);
+  -webkit-text-stroke: .08cqi;
+}
+.city-hi { top: 31%; left: 23%; width: 20%; font: 400 4.2cqi/1 var(--font-vintage-devanagari); }
+.flip-note {
+  align-self: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: .65rem;
+  color: #f0e9dd;
+  margin-top: max(1rem, 4cqi);
+  font: 500 .85rem/1.2 var(--font-mono);
+  letter-spacing: .02em;
+}
+.flip-note svg { color: #ff737a; }
+.flip-note[aria-expanded=false]::before { content: ''; position: absolute; inset: 0; z-index: 3; }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .flip-note[aria-expanded=false]:is(:hover,:focus-visible) + .postcard-stage .postcard-paper { transform: rotateZ(1.4deg) translateY(-6px); }
+}
+
+/* The reverse is a real note editor. No message is posted to a server. */
+.postcard-back {
+  transform: rotateY(180deg);
+  display: grid;
+  grid-template-columns: 56% 1fr;
+  grid-template-rows: auto 1fr auto;
+  gap: 2cqi 7cqi;
+  padding: 4.5cqi;
+  background: linear-gradient(105deg, #fff2da, var(--straw));
+}
+.postcard-back::before { content: ''; position: absolute; inset: 7% 44% 7% auto; border-right: 1px solid #724b3c4d; }
+.postcard-back :is(label, textarea, button) { grid-column: 1; }
+.postcard-back label { font: 650 5.9cqi/1.1 var(--font-script); }
+.postcard-back textarea {
+  width: 100%;
+  min-height: 0;
+  border: 0;
+  color: #2d2927;
+  border-radius: 0;
+  font: 550 clamp(1.22rem, 4.4cqi, 1.8rem)/1.5 'Caveat Variable', 'Rozha One', cursive;
+  background: repeating-linear-gradient(transparent 0 calc(1lh - 1px), #724b3c45 calc(1lh - 1px) 1lh);
+  resize: none;
+  overflow: auto;
+}
+.postcard-back textarea::placeholder { color: #6a594e; }
+.postcard-back textarea::selection { background: var(--scarlet); color: white; }
+.postcard-back :is(textarea,button):focus-visible { outline-color: var(--scarlet); }
+.post-draft {
+  background: var(--scarlet);
+  color: white;
+  border-radius: 2px;
+  padding: .6rem 1rem;
+  min-height: 44px;
+  font: 700 clamp(.8rem, 2.6cqi, 1rem)/1.4 var(--font-sans);
+  width: fit-content;
+}
+.post-draft:hover { background: #151211; }
+.note-address { position: absolute; top: 51%; right: 4.5cqi; width: 35%; }
+.note-address span { font: 700 2.15cqi/1.5 var(--font-mono); text-transform: uppercase; letter-spacing: .14em; }
+.note-address span:first-child { color: var(--scarlet); letter-spacing: .22em; }
+.note-address strong { display: block; font: 600 4.9cqi/1.3 var(--font-script); margin: 2cqi 0; border-bottom: 1px solid #724b3c4d; }
+.postage { position: absolute; right: 4%; top: 6%; width: 34%; height: 34%; pointer-events: none; }
+.stamp {
+  display: flex; flex-direction: column; justify-content: space-between;
+  position: absolute; inset: 0 0 0 auto; aspect-ratio: .77;
+  font: 700 1.9cqi/1.2 var(--font-mono); letter-spacing: .08em;
+  color: #fff2d4; background: #b32c22; border: 1.4cqi solid #fffdf4;
+  mask:
+    linear-gradient(black 0 0) padding-box,
+    radial-gradient(circle at center, transparent .57cqi, #000 .67cqi) -1cqi -1cqi / 2cqi 2cqi round;
+  transform: rotate(6deg);
+  overflow: hidden;
+}
+.stamp span { align-self: flex-start; margin: 1cqi; }
+.stamp b { text-align: center; background: #3e2920; position: relative; padding-block: .3cqi; }
+.stamp img { position: absolute; bottom: 2.5cqi; left: 50%; height: 76%; width: auto; transform: translateX(-52%); filter: grayscale(1) sepia(.42) contrast(1.12); }
+.ink-mark { position: absolute; left: -18%; top: 38%; width: 87%; transform: rotate(-13deg); opacity: .8; }
+.ink-mark text { font: 800 11px var(--font-mono); letter-spacing: 1.5px; }
+
+@container (max-width: 465px) {
+  .postcard[data-writing=true] .postcard-paper { min-height: 305px; }
+  .postcard-back { display: flex; flex-direction: column; gap: .7rem; padding: 1.1rem; }
+  .postcard-back::before { display: none; }
+  .note-address { position: static; width: 60%; }
+  .note-address strong { margin: 0; font-size: 1.4rem; }
+  .note-address span { font-size: .58rem; }
+  .note-address span:last-child { display: none; }
+  .postage { height: 20cqi; }
+  .postcard-back label { font-size: 1.4rem; }
+  .postcard-back textarea { flex: 1; }
+  .post-draft { width: 100%; }
+}
+@media (max-width: 850px) {
+  .post-inner { width: min(88%, 595px); }
+  .post-layout { grid-template-columns: 1fr; gap: 2.75rem; padding-block: 2rem; }
+  .post-invite h2 { font-size: min(15.5vw, 6.6rem); }
+  .post-invite p { margin-block: 1rem 1.3rem; }
+  .postcard { width: 97%; justify-self: center; }
+  .post-mail { gap: .65rem; padding-inline: clamp(1rem, 5vw, 1.6rem); }
+  .copy-mail { font-size: .85rem; }
+  .post-heading { font-size: clamp(.63rem, 2.6vw, .77rem); letter-spacing: .06em; }
+  .post-heading > span { gap: .6rem; }
+  .post-heading i { width: 24px; }
+  .post-heading .post-time { gap: .4rem; }
+  .post-footer { flex-wrap: wrap; gap: .45rem; padding-block: 1.2rem; }
+  .post-footer nav { width: 100%; justify-content: space-between; font-size: clamp(.64rem, 2.7vw, .82rem); gap: .5rem; letter-spacing: .05em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .postcard-paper { transition: none; }
+}

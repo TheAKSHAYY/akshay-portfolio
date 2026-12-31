@@ -1,126 +1,166 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { profile } from '../data/site'
 
-function TheLastFrameSection() {
-  const [copied, setCopied] = useState(false)
-  const [visible, setVisible] = useState(false)
-  const sectionRef = useRef(null)
-  const email = profile.email
+const localTime = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit',
+})
 
+function BareillyTime() {
+  const [time, setTime] = useState(() => localTime.format(new Date()))
   useEffect(() => {
-    if (!sectionRef.current) return
-    const obs = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setVisible(true)
-          obs.disconnect()
-        }
-      },
-      { threshold: 0.08 }
-    )
-    obs.observe(sectionRef.current)
-    return () => obs.disconnect()
+    const timer = setInterval(() => setTime(localTime.format(new Date())), 10000)
+    return () => clearInterval(timer)
   }, [])
+  return <span className="post-time">Bareilly <span>·</span> {time} IST</span>
+}
 
-  const handleCopy = async (e) => {
-    e.preventDefault()
-    try { await navigator.clipboard.writeText(email) } catch { window.prompt('Copy email address', email); return }
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2400)
-  }
-
-  const links = [
-    {
-      name: 'GITHUB', url: profile.links.github,
-      handle: '@TheAKSHAYY',
-      note: 'Code repositories, open-source projects & algorithmic practice',
-    },
-    {
-      name: 'LINKEDIN', url: profile.links.linkedin,
-      handle: 'Akshay Sharma',
-      note: 'Academic background & professional updates',
-    },
-    {
-      name: 'XROUNDER', url: profile.links.xrounder,
-      handle: 'xrounder.in',
-      note: 'Live learning platform — React + Supabase, shipped to production',
-    },
-  ]
-
+function Postmark() {
   return (
-    <footer
-      id="contact"
-      ref={sectionRef}
-      className={`ep-section ep-lastframe-section ${visible ? 'ep-is-visible' : ''}`}
-      aria-label="06 — Contact"
-    >
+    <span className="postage" aria-hidden="true">
+      <span className="stamp">
+        <span lang="hi">भारत</span>
+        <img src="/assets/akshay_suit_cutout.png" alt="" loading="lazy" />
+        <b>INDIA</b>
+      </span>
+      <svg viewBox="0 0 180 80" className="ink-mark" fill="none" stroke="currentColor" strokeWidth="1.3">
+        <circle cx="118" cy="40" r="37" />
+        <circle cx="118" cy="40" r="33" />
+        <path id="postmark-arc" d="M94 40a24 24 0 1 1 48 0" stroke="none" />
+        <g fill="currentColor" stroke="none" textAnchor="middle">
+          <text><textPath href="#postmark-arc" startOffset="50%">BAREILLY</textPath></text>
+          <text x="118" y="44">UP · IN</text>
+          <path d="m118 52 2 4 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1Z" />
+        </g>
+        <path d="M88 32h60M88 49h60" />
+        {[22, 30, 38, 46, 54].map(y => <path key={y} d={'M0 ' + y + 'q12 -8 24 0t24 0t24 0t22 0'} />)}
+      </svg>
+    </span>
+  )
+}
+
+function Postcard() {
+  const [writing, setWriting] = useState(false)
+  const [message, setMessage] = useState('')
+  const toggle = useRef(null)
+
+  const openDraft = event => {
+    event.preventDefault()
+    const note = message.trim().replace(/\r?\n/g, '\r\n')
+    const subject = encodeURIComponent('Hello from your portfolio')
+    const body = encodeURIComponent('Hi Akshay,\r\n\r\n' + note)
+    window.location.href = 'mailto:' + profile.email + '?subject=' + subject + '&body=' + body
+  }
+  return (
+    <div className="postcard" data-writing={writing}
+      onKeyDown={event => {
+        if (event.key === 'Escape' && writing) {
+          setWriting(false)
+          toggle.current.focus()
+        }
+      }}>
+      <button ref={toggle} type="button" className="flip-note" aria-controls="postcard-editor"
+        aria-expanded={writing} onClick={() => setWriting(!writing)}>
+        <svg viewBox="0 0 28 22" width="26" height="20" stroke="currentColor" strokeWidth="1.5" fill="none" aria-hidden="true">
+          <path d="M8 12V2h12v10M8 17v3h12v-3M4 9c-7 4-1 8 10 8s17-4 10-8M17 14l-3 3 3 3" />
+        </svg>
+        {writing ? 'View illustration' : 'Flip to write a postcard'}
+      </button>
+      <div className="postcard-stage">
+        <div className="postcard-paper">
+          <div className="card-face postcard-front" aria-hidden={writing}>
+            <div className="print">
+              <img src="/assets/bareilly.webp" alt="An illustrated Bareilly street, with bicycles, rickshaws and a clock tower in the evening sun."
+                width="1536" height="1024" loading="lazy" decoding="async" />
+              <span className="greetings">Greetings from</span>
+              <span className="city">Bareilly</span>
+              <span className="city-hi" lang="hi">बरेली</span>
+            </div>
+          </div>
+          <form className="card-face postcard-back" id="postcard-editor" onSubmit={openDraft} inert={!writing}>
+            <Postmark />
+            <div className="note-address">
+              <span>Post card</span>
+              <strong>Akshay Sharma</strong>
+              <span>Bareilly, India</span>
+            </div>
+            <label htmlFor="postcard-message">Hi Akshay,</label>
+            <textarea id="postcard-message" rows="4" aria-label="Your postcard message"
+              placeholder="Write your note here…" maxLength={400} required
+              value={message} onChange={e => setMessage(e.target.value)} />
+            <button className="post-draft" type="submit">Open email draft ↗</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function ContactActions() {
+  const [copied, setCopied] = useState(false)
+  const [manual, setManual] = useState(false)
+  const timer = useRef(null)
+  useEffect(() => () => clearTimeout(timer.current), [])
+  const copy = async () => {
+    clearTimeout(timer.current)
+    setCopied(false)
+    try {
+      await navigator.clipboard.writeText(profile.email)
+      setManual(false)
+      setCopied(true)
+      timer.current = setTimeout(() => setCopied(false), 3000)
+    } catch {
+      setManual(true)
+    }
+  }
+  return (
+    <div className="post-email">
+      <button type="button" className="post-mail" onClick={() => { window.location.href = 'mailto:' + profile.email }}>
+        <svg width="22" height="20" viewBox="0 0 24 20" strokeWidth="1.6" fill="none" stroke="currentColor" aria-hidden="true">
+          <rect x="1.5" y="2" width="21" height="16" rx="1.5" /><path d="M2 3l10 8L22 3" />
+        </svg>
+        Email me
+      </button>
+      <button type="button" className="copy-mail" aria-label="Copy email address" onClick={copy}>
+        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" strokeWidth="1.7" aria-hidden="true">
+          {copied ? <path d="m4 12 5 5L20 6" /> : <>
+            <rect x="8" y="8" width="13" height="13" rx="2" /><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2" />
+          </>}
+        </svg>
+        <span role="status">{copied ? 'Copied!' : 'Copy email'}</span>
+      </button>
+      {manual && <input type="text" readOnly autoFocus value={profile.email}
+        aria-label="Email address for manual copying" onFocus={e => e.target.select()}
+        onClick={e => e.target.select()} onBlur={() => setManual(false)} />}
+    </div>
+  )
+}
+
+export default function TheLastFrameSection() {
+  return (
+    <footer id="contact" aria-label="06 — Contact" className="post-office">
       <div className="ep-grain" aria-hidden="true" />
-      <div className="ep-reg-mark ep-reg-tl" aria-hidden="true">◎</div>
-      <div className="ep-reg-mark ep-reg-tr" aria-hidden="true">◎</div>
-
-      <div className="ep-lastframe-inner">
-        <div className="ep-chapter-eyebrow">
-          <span className="ep-chapter-num">06</span>
-          <span className="ep-chapter-rule" />
-          <span className="ep-chapter-label">CONTACT</span>
+      <div className="post-inner">
+        <div className="post-heading">
+          <span>06 <i /> Contact</span>
+          <BareillyTime />
         </div>
-
-        <div className="connect-layout">
-        <h2 className="ep-lastframe-headline" aria-label="Let’s connect.">
-          <span className="ep-lf-lets">LET'S</span>
-          <span className="ep-lf-build ep-crimson">CONNECT.</span>
-        </h2>
-
-        <div className="connect-message">
-        <p className="ep-lastframe-sub">
-          Working on a Java project or hiring a backend developer? Tell me what you’re building.
-        </p>
-
-        <a href={`mailto:${email}`} className="ep-lastframe-cta-link" aria-label="Start a conversation">
-          Start a conversation ↗
-        </a>
-
-        <div className="ep-email-block">
-          <a href={`mailto:${email}`} className="ep-email-link" aria-label={`Send email to ${email}`}>
-            <span className="ep-email-addr">{email}</span>
-            <span className="ep-email-arrow">↗</span>
-          </a>
-          <button type="button" className="ep-email-copy-btn" onClick={handleCopy} aria-label="Copy email address">
-            {copied ? '✓ COPIED' : 'COPY EMAIL'}
-          </button>
-        </div>
-
-        </div>
-        </div>
-
-        <div className="ep-social-grid">
-          {links.map((link) => (
-            <a key={link.name} href={link.url} target="_blank" rel="noopener noreferrer" className="ep-social-card">
-              <div className="ep-social-card-top">
-                <strong className="ep-social-name">{link.name}</strong>
-                <span className="ep-social-arrow">↗</span>
-              </div>
-              <span className="ep-social-handle">{link.handle}</span>
-              <p className="ep-social-note">{link.note}</p>
-            </a>
-          ))}
-        </div>
-
-        <div className="ep-credits-bar">
-          <div className="ep-credits-left">
-            <span className="ep-credits-name">AKSHAY SHARMA</span>
-            <span className="ep-credits-sep">·</span>
-            <span className="ep-credits-tag">JAVA DEVELOPER</span>
-            <span className="ep-credits-sep">·</span>
-            <span className="ep-credits-location">INDIA 🇮🇳</span>
+        <div className="post-layout">
+          <div className="post-invite">
+            <h2 aria-label="Let’s connect.">Let’s <em>connect.</em></h2>
+            <p>Have a project in mind, a Java role to share, or just want to say hi?</p>
+            <ContactActions />
           </div>
-          <div className="ep-credits-right">
-            <span className="ep-credits-note">Bareilly, India</span>
-          </div>
+          <Postcard />
+        </div>
+        <div className="post-footer">
+          <span>Akshay Sharma</span>
+          <nav aria-label="Social links">
+            <a href={profile.links.github} target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a href={profile.links.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+            <a href={profile.links.xrounder} target="_blank" rel="noreferrer">XRounder ↗</a>
+          </nav>
         </div>
       </div>
     </footer>
   )
 }
-
-export default React.memo(TheLastFrameSection)
