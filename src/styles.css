@@ -1,18 +1,8 @@
-@import '@fontsource-variable/caveat';
-@import '@fontsource-variable/bodoni-moda/standard.css';
-@import '@fontsource-variable/bodoni-moda/standard-italic.css';
-@import '@fontsource-variable/plus-jakarta-sans';
-@import '@fontsource-variable/jetbrains-mono';
-@import '@fontsource/rozha-one/devanagari-400.css';
-
-@import './editorial_lower.css';
-@import './portfolio_polish.css';
+@import './extra_styles.css';
+@import './cinematic_hero.css';
 @import './animations.css';
 @import './responsive.css';
-@import './showcase.css';
-@import './reading.css';
-@import './cover.css';
-@import './postcard.css';
+@import './mobile_hero.css';
 
 /* ==========================================================================
    AKSHAY SHARMA — UNIFIED CLEAN RETRO CANVA DESIGN SYSTEM
@@ -46,12 +36,12 @@
   --text-dark: #080808;
 
   /* Typography Stacks (REQ 16) */
-  --font-serif: 'Bodoni Moda Variable', Georgia, serif;
-  --font-serif-display: 'Bodoni Moda Variable', serif;
+  --font-serif: 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
+  --font-serif-display: 'Bodoni Moda', 'Cinzel', serif;
   --font-vintage-devanagari: 'Rozha One', 'Martel', serif;
-  --font-script: 'Caveat Variable', cursive;
-  --font-sans: 'Plus Jakarta Sans Variable', 'Rozha One', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', 'Plus Jakarta Sans Variable', 'Rozha One', monospace;
+  --font-script: 'Caveat', cursive;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
 
   /* Layout & Geometry */
   --max-width: 1320px;
@@ -68,8 +58,7 @@
 }
 
 html {
-  font-size: 100%;
-  font-optical-sizing: none;
+  font-size: 16px;
   scroll-behavior: smooth;
   color-scheme: dark;
   background-color: #080808;

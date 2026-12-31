@@ -1,8 +1,9 @@
+.profile-name { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
 :where(a,button,[tabindex]):focus-visible { outline:3px solid #ff636d; outline-offset:5px; }
-main section:not(#hero), #contact { scroll-margin-top:56px; }
-
+#about,#skills,#journey,#contact { scroll-margin-top:70px; }
+#hero .mid-right-refined a { pointer-events:auto; padding:.65rem 0; text-decoration:none; }
 .ep-section :is(.ep-person-body,.ep-log-body,.ep-stack-desc,.ep-social-note,.ep-still-para,.ep-devlog-lead,.ep-stack-lead,.ep-lastframe-sub) {
-  font-family:var(--font-sans);
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
   font-size:clamp(1rem,1.2vw,1.125rem);
   line-height:1.7;
   color:#d4d1ca;
@@ -29,6 +30,8 @@ main section:not(#hero), #contact { scroll-margin-top:56px; }
   .ep-visible .ep-currently-item:nth-child(2) {animation-delay:.08s}
   .ep-visible .ep-currently-item:nth-child(3) {animation-delay:.16s}
   .ep-visible .ep-currently-item:nth-child(4) {animation-delay:.24s}
+  #hero .mid-right-refined a {transition:translate .25s ease}
+  #hero .mid-right-refined a:hover {translate:-6px 0}
 }
 @media(prefers-reduced-motion:reduce) {
   html,body {scroll-behavior:auto!important}
@@ -38,6 +41,18 @@ main section:not(#hero), #contact { scroll-margin-top:56px; }
   #journey .ep-devlog-title, #journey .ep-devlog-title .ep-crimson { font-size:11.8vw; }
 }
 
+/* Keep the two lines inside the mobile poster as they converge. */
+@media (max-width:767px) {
+  #hero .giant-name-row {align-items:center;padding:0;gap:0}
+  #hero .name-word-block {width:max-content;max-width:none;margin:0;text-align:center}
+  #hero .name-word-block .giant-word {max-width:none;font-size:min(13.3vw,4.65rem)!important}
+  #hero .inseen-easter-egg {display:none}
+}
+@media (max-width:767px) and (prefers-reduced-motion:no-preference) {
+  #hero .akshay-block {translate:calc(-1 * var(--name-spread,9vw)) var(--name-drift,0px)}
+  #hero .sharma-block {translate:var(--name-spread,9vw) var(--name-drift,0px)}
+  #hero .top-left-refined {opacity:var(--role-opacity,1)!important}
+}
 #skills .ep-stack-toggle {border:1px solid #ffffff40;border-radius:50%;width:2rem;height:2rem;line-height:1.8rem;text-align:center;color:#f1f0eb}
 #skills .ep-stack-row-open .ep-stack-toggle {background:#ac1624;border-color:#ac1624;transform:rotate(45deg)}
 #skills .ep-stack-row-identity {position:relative;padding-left:1.15rem}
@@ -72,93 +87,20 @@ main section:not(#hero), #contact { scroll-margin-top:56px; }
 @supports (animation-timeline:scroll()) {
   .reading-progress {animation:read-page linear both;animation-timeline:scroll(root block)}
 }
-/* Consistent display sizes, including phones with large system fonts. */
-.ep-section h2, #work-title, .work-copy h3, .work-other {
-  font-variation-settings: 'opsz' 20;
-}
-.ep-section .ep-still-inner { max-width: 1500px; }
-.ep-still-headline { line-height: 1; letter-spacing: -.045em; }
-.ep-still-headline span { font-size: min(13.2vw, 10.75rem); }
-.ep-still-section.ep-visible .ep-still-line-1 { opacity: 1; color: #aba8a3; }
-.ep-still-section.ep-visible .ep-still-line-2 { opacity: 1; color: #f1f0eb; }
-.ep-still-devanagari { font: 400 1.65rem/1.4 var(--font-vintage-devanagari); color: #ff727a; letter-spacing: normal; }
-.ep-still-devanagari::after { display: none; }
-.ep-still-currently-grid { max-width: 770px; }
-.ep-section .ep-chapter-label, .work-head .ep-chapter-label { font-size: .77rem; letter-spacing: .12em; }
-.ep-section :is(.ep-credits-tag, .ep-credits-location, .ep-social-name, .ep-dest-label, .ep-dest-sub, .ep-stack-row-role) { color: #bebbb5; }
-.ep-social-name, .ep-credits-name, .ep-credits-tag, .ep-credits-location, .ep-dest-label, .ep-strip-item { font-size: .72rem; letter-spacing: .1em; }
-.ep-section .ep-person-body a { text-decoration: underline; }
-.ep-section :is(.ep-social-arrow, .ep-email-arrow) { color: #ff737a; }
-.ep-section .ep-stack-devanagari-badge, .ep-log-devanagari { color: #ff858e; font: 400 1rem var(--font-vintage-devanagari); letter-spacing: normal; }
-.ep-credits-left { flex-wrap: wrap; }
-@media (min-width: 960px) {
-  .ep-still-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem 5vw; align-items: center; }
-  .ep-still-inner .ep-chapter-eyebrow, .ep-still-devanagari { grid-column: 1 / -1; margin: 0; }
-  .ep-still-headline { grid-row: span 2; margin: 0; }
-  .ep-still-headline span { font-size: min(7.3vw, 7rem); }
-  .ep-still-body, .ep-still-currently-grid { margin: 0; }
-  .ep-still-body { align-self: end; }
-  .ep-still-currently-grid { align-self: start; }
-}
-
-/* Skill disclosures keep the selectable summary separate from the content. */
-#skills .ep-stack-row { padding: 0; cursor: default; }
-#skills .ep-stack-row-head {
-  width: 100%;
-  padding: 1.1rem max(6%, 1.25rem);
-  grid-template-columns: minmax(0, 1fr) auto;
-  text-align: left;
-  scroll-margin-block: 76px;
-}
-#skills .ep-stack-row-head:focus-visible { outline-offset: -4px; }
-#skills .ep-stack-row-right { display: flex; }
-#skills .ep-stack-row-role { color: #c1bbb2; }
-#skills .ep-stack-row-name { font-size: clamp(1.06rem, 1.5vw, 1.48rem); }
-#skills .ep-stack-row:focus-within .ep-stack-row-identity::before { transform: scaleY(1); }
-#skills .ep-stack-drawer { padding: .25rem max(6%, 1.25rem) 1.8rem; gap: 1rem; }
-#skills .ep-stack-drawer[hidden] { display: none; }
-#skills .ep-stack-topic { font-size: .85rem; }
-#skills .ep-topic-dash { color: #ff737a; }
-.ep-section :is(.ep-stack-mega-title, .ep-devlog-title) { font-size: min(7vw, 7.5rem); line-height: 1.05; }
-.ep-stack-mega-title span { display: inline-block; }
-.ep-stack-section { padding-bottom: 0; }
-.ep-devlog-header, .ep-stack-header { padding-bottom: clamp(2rem, 4vw, 3.6rem); }
-@media (max-width: 768px) {
-  #skills .ep-stack-row-role { display: none; }
-  #skills .ep-stack-row-head { padding-block: 1.2rem; }
-  .ep-section .ep-stack-mega-title { font-size: 13vw; }
-  #journey .ep-devlog-title, #journey .ep-devlog-title .ep-crimson { font-size: 11.2vw; }
-  .ep-devlog-title .ep-crimson { display: block; }
-}
-
-/* Place the year beside the entry at any width. */
-.ep-timeline-wrap { display: block; }
-.ep-timeline-entries { position: relative; }
-.ep-timeline-entries::before, .ep-timeline-entries::after {
-  content: ''; position: absolute; inset: 0 auto 0 5px; width: 1px;
-  background: #ffffff38; transform-origin: top;
-}
-@supports (animation-timeline:view()) {
-  @media (prefers-reduced-motion:no-preference) {
-    .ep-timeline-entries::after {
-      background: #e0454c;
-      animation: journal-line linear both;
-      animation-timeline: view();
-      animation-range: entry 5% exit 90%;
-    }
-  }
-}
-@keyframes journal-line { from { scale: 1 0; } to { scale: 1; } }
-#journey .ep-log-entry { grid-template-columns: 16% 1fr; padding: 2rem 0; gap: 1rem; z-index: 1; }
-#journey .ep-log-entry::before { display: none; }
-#journey .ep-log-node-wrap { display: flex; flex-direction: row; align-items: center; align-self: start; gap: clamp(1rem, 2.5vw, 3.25rem); position: static; padding: .25rem 0; }
-#journey .ep-log-year { position: static; writing-mode: horizontal-tb; transform: none; font-size: .88rem; }
-#journey .ep-log-node { width: 11px; height: 11px; background-color: #e74a55; border-color: #e74a55; }
-@media (min-width: 1050px) {
-  #journey .ep-log-content { display: grid; grid-template-columns: 36% 1fr; gap: .4rem 2rem; }
-  #journey .ep-log-title { grid-row: span 2; }
-}
-@media (max-width: 768px) {
-  #journey .ep-log-entry { grid-template-columns: 1fr; gap: .7rem; padding: 1.4rem 0; }
-  #journey .ep-log-content { padding-left: calc(11px + 1rem); gap: .55rem; }
+.cinematic-sticky-navbar {backdrop-filter:blur(5px);background:rgba(8,8,8,.94)}
+#contact .connect-layout {display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:5vw;margin:3rem 0 4rem}
+#contact .ep-lf-lets,#contact .ep-lf-build {font-size:min(8vw,8.8rem);line-height:1.02;letter-spacing:-.055em;width:fit-content}
+#contact .ep-lf-lets {color:#f1f0eb}
+#contact .ep-lastframe-headline,#contact .ep-email-block {margin:0}
+#contact .connect-message {min-width:0}
+#contact .ep-lastframe-sub {font-size:clamp(1.07rem,1.45vw,1.45rem);line-height:1.5;max-width:35ch;margin-bottom:1.5rem;text-wrap:pretty}
+#contact .ep-lastframe-cta-link {font:700 1rem var(--font-sans);padding:1rem 1.4rem;letter-spacing:0;text-transform:none;margin:0 0 1.6rem;background:#ab1421;color:white}
+#contact .ep-lastframe-cta-link:hover {background:#f1f0eb;color:#111}
+#contact .ep-email-block {gap:.8rem;padding:1rem 0}
+#contact .ep-email-link {min-width:0;gap:.3rem}
+#contact .ep-email-addr {font-size:clamp(.8rem,1.05vw,1rem);overflow-wrap:anywhere}
+#contact .ep-email-copy-btn {min-height:42px;color:#eee;padding:.5rem .8rem}
+@media(max-width:900px){
+  #contact .connect-layout {grid-template-columns:1fr;gap:2rem;margin:2rem 0}
+  #contact .ep-lf-lets,#contact .ep-lf-build {font-size:14vw}
 }

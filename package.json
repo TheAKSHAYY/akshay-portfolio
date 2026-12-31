@@ -9,14 +9,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/bodoni-moda": "6.0.1",
-    "@fontsource-variable/caveat": "6.0.2",
-    "@fontsource-variable/jetbrains-mono": "6.0.2",
-    "@fontsource-variable/plus-jakarta-sans": "6.0.2",
-    "@fontsource/rozha-one": "6.0.0",
     "@vitejs/plugin-react": "latest",
+    "vite": "latest",
     "react": "latest",
-    "react-dom": "latest",
-    "vite": "latest"
-  }
+    "react-dom": "latest"
+  },
+  "devDependencies": {}
 }

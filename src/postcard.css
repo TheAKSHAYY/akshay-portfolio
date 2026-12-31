@@ -1,4 +1,5 @@
 .post-office {
+  font-optical-sizing: none;
   --straw: #f6e6c9;
   --scarlet: #a82418;
   --postal-ink: #2c211c;
@@ -156,7 +157,7 @@
   border: 0;
   color: #2d2927;
   border-radius: 0;
-  font: 550 clamp(1.22rem, 4.4cqi, 1.8rem)/1.5 'Caveat Variable', 'Rozha One', cursive;
+  font: 550 clamp(1.22rem, 4.4cqi, 1.8rem)/1.5 'Caveat', 'Rozha One', cursive;
   background: repeating-linear-gradient(transparent 0 calc(1lh - 1px), #724b3c45 calc(1lh - 1px) 1lh);
   resize: none;
   overflow: auto;
@@ -224,6 +225,8 @@
   .post-footer { flex-wrap: wrap; gap: .45rem; padding-block: 1.2rem; }
   .post-footer nav { width: 100%; justify-content: space-between; font-size: clamp(.64rem, 2.7vw, .82rem); gap: .5rem; letter-spacing: .05em; }
 }
+/* Leave room below the links for the floating back-to-top button. */
+.post-footer { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
 @media (prefers-reduced-motion: reduce) {
   .postcard-paper { transition: none; }
 }

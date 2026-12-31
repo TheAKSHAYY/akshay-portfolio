@@ -1,3 +1,84 @@
+/* ==========================================================================
+   PORTFOLIO POLISH PASS — Art direction + frontend refinements
+   Covers: hero overflow fix, metadata contrast, skill groups,
+           contact CTA, Hinglish style, image fallback, typography
+   ========================================================================== */
+
+
+/* ────────────────────────────────────────────────────────────
+   HERO — NAME OVERFLOW FIX
+   The giant-name-row uses space-between which can clip SHARMA
+   on the right. We constrain + use overflow visible intentionally.
+──────────────────────────────────────────────────────────── */
+
+.giant-name-typography-wrap {
+  /* Ensure it never triggers horizontal scroll */
+  overflow: visible;
+  left: 0;
+  right: 0;
+  width: 100%;
+}
+
+.giant-name-row {
+  /* Prevent clipping; use padding to avoid browser edge cuts */
+  overflow: visible;
+  padding: 0 clamp(0.75rem, 3vw, 4rem);
+  gap: clamp(0.5rem, 1.5vw, 2.5rem);
+}
+
+/* Ensure words don't overflow body width on any screen */
+.giant-word {
+  /* Use viewport-relative sizing that never exceeds safe area */
+  font-size: clamp(3rem, 9.5vw, 11rem);
+  max-width: 48vw; /* each word gets half the width to stay safe */
+  overflow: visible;
+  white-space: nowrap;
+}
+
+/* On larger screens, allow full editorial size */
+@media (min-width: 1200px) {
+  .giant-word {
+    font-size: clamp(8rem, 10.5vw, 13rem);
+    max-width: none;
+  }
+}
+
+
+/* ────────────────────────────────────────────────────────────
+   HERO — METADATA CONTRAST IMPROVEMENTS
+   category-sub-tag & role-focus-tag on the dark left side
+   need to be clearly legible without being heavy
+──────────────────────────────────────────────────────────── */
+
+.hero-meta-strong {
+  color: #F1F0EB !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.2em !important;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+.hero-role-strong {
+  color: #d9d4cc !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.18em !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Location badge — slightly improved visibility */
+.location-badge {
+  color: #b5b0a8 !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.22em !important;
+}
+
+/* The right-side tech labels on ivory background — darker for readability */
+.tech-vertical-label {
+  color: #1a1715 !important;
+  font-weight: 800 !important;
+}
+
+
 /* ────────────────────────────────────────────────────────────
    SKILLS — GROUPED LAYOUT STYLES
    New grouped architecture: ep-skill-group, ep-group-label-row
@@ -240,6 +321,18 @@
 ──────────────────────────────────────────────────────────── */
 
 @media (max-width: 768px) {
+  .giant-word {
+    font-size: clamp(2.2rem, 12vw, 5rem) !important;
+    max-width: none;
+    white-space: nowrap;
+  }
+
+  .giant-name-row {
+    padding: 0 1rem;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
   /* Group layout on mobile */
   .ep-group-label-row {
     padding: 1.2rem 1.5rem;
@@ -261,6 +354,10 @@
 }
 
 @media (max-width: 480px) {
+  .giant-word {
+    font-size: clamp(1.9rem, 13.5vw, 4rem) !important;
+  }
+
   .ep-group-label-row {
     padding: 1rem 1.25rem;
   }
@@ -274,3 +371,95 @@ body {
 .sde-main-content {
   overflow-x: hidden;
 }
+
+/* ────────────────────────────────────────────────────────────
+   BACK TO TOP FLOATING BUTTON (Editorial Minimalist)
+──────────────────────────────────────────────────────────── */
+
+.back-to-top-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(11, 11, 13, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(241, 240, 235, 0.14);
+  color: #F1F0EB;
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  padding: 0.55rem 0.95rem;
+  border-radius: 2px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.2s ease,
+              background-color 0.2s ease,
+              box-shadow 0.2s ease,
+              color 0.2s ease;
+}
+
+.back-to-top-btn.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top-btn .btt-arrow {
+  color: #A90F18;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.back-to-top-btn.is-visible:hover {
+  background: #141418;
+  border-color: rgba(169, 15, 24, 0.7);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(169, 15, 24, 0.25);
+}
+
+.back-to-top-btn:hover .btt-arrow {
+  transform: translateY(-2px);
+}
+
+.back-to-top-btn:active {
+  transform: translateY(0);
+}
+
+.back-to-top-btn:focus-visible {
+  outline: 2px solid #A90F18;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .back-to-top-btn {
+    bottom: 1.25rem;
+    right: 1.25rem;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top-btn {
+    transition: opacity 0.1s linear !important;
+    transform: none !important;
+  }
+  .back-to-top-btn.is-visible:hover {
+    transform: none !important;
+  }
+}
+

@@ -1,71 +1,193 @@
-import { memo, useEffect, useRef } from 'react'
-import { profile } from '../data/site'
+import React, { useEffect, useRef } from 'react'
 
 function HeroSystem() {
-  const poster = useRef(null)
+  const heroRef = useRef(null)
+  const nameRef = useRef(null)
+  const detailsRef = useRef(null)
+  const portraitRef = useRef(null)
+
   useEffect(() => {
-    const el = poster.current
-    const motion = matchMedia('(prefers-reduced-motion: no-preference)')
-    let frame
-    let height = el.offsetHeight
-    const update = () => {
-      frame = null
-      const y = Math.max(0, window.scrollY)
-      el.style.setProperty('--progress', Math.min(1, y / height))
-      el.style.setProperty('--converge', Math.min(1, y / 145))
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const phone = window.matchMedia('(max-width: 767px)')
+    let ticking = false
+    let cachedHeroHeight = heroRef.current ? heroRef.current.offsetHeight : window.innerHeight || 900
+
+    const handleResize = () => {
+      if (heroRef.current) {
+        cachedHeroHeight = heroRef.current.offsetHeight
+        handleScroll()
+      }
     }
-    const scroll = () => {
-      if (motion.matches && window.scrollY <= height && !frame) frame = requestAnimationFrame(update)
+    window.addEventListener('resize', handleResize, { passive: true })
+
+    const updateTransforms = () => {
+      const scrollY = window.scrollY
+      const heroHeight = cachedHeroHeight
+      
+      // Stop work completely if hero is out of view
+      if (scrollY > heroHeight * 1.25) {
+        ticking = false
+        return
+      }
+
+      const progress = Math.min(Math.max(scrollY / heroHeight, 0), 1.2)
+      const textTranslateX = progress * 62
+      const textTranslateY = progress * 30
+      const textScale = 1 + progress * 0.02
+      const textOpacity = 1 - progress * 0.15
+      const portraitTranslateY = progress * 35
+      const labelTranslateY = -progress * 25
+
+      if (nameRef.current && phone.matches) {
+        const fraction = Math.min(1, Math.max(0, scrollY / 145))
+        const eased = fraction * (2 - fraction)
+        nameRef.current.style.setProperty('--name-spread', (1 - eased) * 9 + 'vw')
+        nameRef.current.style.setProperty('--name-drift', Math.min(Math.max(scrollY, 0), 145) * 1.08 + 'px')
+        nameRef.current.style.opacity = '1'
+        heroRef.current.style.setProperty('--role-opacity', Math.max(0, 1 - scrollY / 45))
+      } else if (nameRef.current) {
+        nameRef.current.style.transform = `translate3d(${textTranslateX}px, ${textTranslateY}px, 0) scale(${textScale})`
+        nameRef.current.style.opacity = textOpacity
+      }
+      if (portraitRef.current) {
+        portraitRef.current.style.transform = `translate3d(-50%, ${portraitTranslateY}px, 0)`
+      }
+      if (detailsRef.current) {
+        detailsRef.current.style.transform = `translate3d(0, ${labelTranslateY}px, 0)`
+      }
+
+      ticking = false
     }
-    const resize = () => {
-      height = el.offsetHeight
-      scroll()
+
+    const handleScroll = () => {
+      if (window.scrollY > cachedHeroHeight * 1.25) return
+      if (!ticking) {
+        window.requestAnimationFrame(updateTransforms)
+        ticking = true
+      }
     }
-    const size = new ResizeObserver(resize)
-    size.observe(el)
-    window.addEventListener('scroll', scroll, { passive: true })
-    motion.addEventListener('change', scroll)
-    scroll()
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    updateTransforms()
+
     return () => {
-      size.disconnect()
-      window.removeEventListener('scroll', scroll)
-      motion.removeEventListener('change', scroll)
-      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleResize)
     }
   }, [])
 
   return (
-    <section id="hero" ref={poster} className="cover" aria-label="Introduction" tabIndex={-1}>
-      <div className="ep-grain" aria-hidden="true" />
-      <h1 className="cover-title">
-        <span className="giant-word">Akshay<small aria-hidden="true">[Inसेन]</small></span>{' '}
-        <span className="giant-word">Sharma</span>
-      </h1>
-      <div className="cover-notes">
-        <p className="cover-role">Java Developer<span>Backend · SQL</span></p>
-        <div className="cover-links">
-          <a href={profile.links.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-          <a href={profile.links.xrounder} target="_blank" rel="noreferrer">XRounder ↗</a>
+    <section id="hero" ref={heroRef} className="cinematic-hero" aria-label="Hero poster — Akshay Sharma">
+      <h1 className="profile-name">Akshay Sharma — Java Developer</h1>
+      {/* 1. DUAL VERTICAL SPLIT BACKGROUND CANVAS (CLEAN & MINIMAL) */}
+      <div className="hero-split-background" aria-hidden="true">
+        {/* Left Side: Near-Black #080808 */}
+        <div className="bg-half bg-dark-side">
+          <div className="dark-film-vignette" />
+        </div>
+
+        {/* Right Side: Warm Ivory #F1F0EB */}
+        <div className="bg-half bg-ivory-side">
+          <div className="ivory-paper-texture" />
+        </div>
+
+        {/* Subtle Film Grain Texture */}
+        <div className="film-grain-overlay" />
+      </div>
+
+      {/* 2. MINIMALIST EDITORIAL NAVIGATION */}
+      <header className="cinematic-nav-overlay" role="navigation">
+        <a href="#hero" className="nav-brand-editorial" aria-label="Akshay Sharma - Home">
+          <span className="brand-editorial-text">AKSHAY</span>
+        </a>
+
+        <nav className="nav-links-editorial" aria-label="Main navigation links">
+          <a href="#about" className="nav-editorial-link">ABOUT</a>
+          <a href="#projects" className="nav-editorial-link">WORK</a>
+          <a href="#skills" className="nav-editorial-link">SKILLS</a>
+          <a href="#contact" className="nav-editorial-link">CONTACT</a>
+        </nav>
+      </header>
+
+      {/* 3. LAYER 3: GIANT RED EDITORIAL NAME (RESPONSIVE, FULLY VISIBLE & SCROLL-ANIMATED BEHIND PORTRAIT) */}
+      <div
+        ref={nameRef}
+        className="giant-name-typography-wrap"
+        style={{
+          transform: 'translate3d(0px, 0px, 0) scale(1)',
+          opacity: 1,
+        }}
+        aria-hidden="true"
+      >
+        <div className="giant-name-row">
+          <div className="name-word-block akshay-block">
+            <span className="giant-word akshay">AKSHAY</span>
+            <span className="vintage-script-annotation inseen-easter-egg" title="Inसेन">[Inसेन]</span>
+          </div>
+          <div className="name-word-block sharma-block">
+            <span className="giant-word sharma">SHARMA</span>
+          </div>
         </div>
       </div>
-      <div className="cover-portrait">
-        <img src="/assets/akshay_suit_cutout.png" alt="Akshay Sharma" width="1024" height="682"
-          fetchPriority="high" decoding="async" />
-      </div>
-      <div className="cover-base">
-        <div>
-          <p>I build tools for students and creators.</p>
-          <span>Bareilly · India</span>
+
+      {/* 4. LAYER 4: REFINED EDITORIAL ANNOTATIONS (SPARSE, CALM, 10% DETAIL) */}
+      <div
+        ref={detailsRef}
+        className="editorial-details-layer"
+        style={{
+          transform: 'translate3d(0, 0px, 0)',
+        }}
+      >
+        {/* TOP LEFT: DISCIPLINE & ROLE CLASSIFICATION */}
+        <div className="editorial-meta-box top-left-refined">
+          <span className="category-sub-tag hero-meta-strong">JAVA DEVELOPER</span>
+          <span className="role-focus-tag hero-role-strong">BACKEND &bull; SQL</span>
+          <div className="red-accent-dash-line" />
         </div>
-        <a className="explore" href="#about" aria-label="Scroll to explore">
-          <span>Scroll to explore</span>
-          <svg width="20" height="26" viewBox="0 0 20 26" stroke="currentColor" strokeWidth="1.5" fill="none" aria-hidden="true">
-            <path d="M10 2v21m-7-7 7 7 7-7" />
-          </svg>
+
+        <div className="editorial-meta-box mid-right-refined">
+          <a className="tech-vertical-label" href="https://github.com/TheAKSHAYY">GITHUB ↗</a>
+          <a className="tech-vertical-label" href="https://xrounder.in/">XROUNDER ↗</a>
+        </div>
+
+        {/* BOTTOM LEFT: MINIMAL EDITORIAL STATEMENT */}
+        <div className="editorial-meta-box bottom-left-refined">
+          <p className="clean-hero-quote">
+            I build tools for students and creators.
+          </p>
+          <span className="location-badge">BAREILLY &middot; INDIA</span>
+        </div>
+      </div>
+
+      {/* 5. LAYER 5: TRANSPARENT PNG PORTRAIT (UNCHANGED, CENTERED FOREGROUND ANCHOR) */}
+      <div
+        ref={portraitRef}
+        className="hero-portrait-stage"
+        style={{
+          transform: 'translate3d(-50%, 0px, 0)',
+        }}
+      >
+        <img
+          src={`${import.meta.env.BASE_URL}assets/akshay_suit_cutout.png`}
+          alt="Akshay Sharma — Software Developer"
+          className="portrait-person-cutout"
+          width="1024"
+          height="682"
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+        />
+      </div>
+
+      {/* 6. BOTTOM SCROLL INDICATOR */}
+      <div className="hero-scroll-indicator">
+        <a href="#about" className="scroll-prompt-link" aria-label="Scroll to explore">
+          <span className="scroll-arrow-line" />
+          <span className="scroll-text">SCROLL TO EXPLORE &darr;</span>
         </a>
       </div>
     </section>
   )
 }
 
-export default memo(HeroSystem)
+export default React.memo(HeroSystem)

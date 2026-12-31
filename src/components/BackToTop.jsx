@@ -1,9 +1,26 @@
-export default function BackToTop() {
+import React from 'react'
+
+function BackToTop({ visible = false }) {
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    })
+  }
+
   return (
-    <a className="return-top" href="#hero" aria-label="Back to top" title="Back to top">
-      <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-        <path d="M10 17V4m-6 6 6-6 6 6" />
-      </svg>
-    </a>
+    <button
+      type="button"
+      className={`back-to-top-btn ${visible ? 'is-visible' : ''}`}
+      onClick={scrollToTop}
+      aria-label="Back to top"
+      tabIndex={visible ? 0 : -1}
+      data-cursor="TOP ↑"
+    >
+      <span className="btt-label">BACK TO TOP</span>
+      <span className="btt-arrow" aria-hidden="true">↑</span>
+    </button>
   )
 }
+
+export default React.memo(BackToTop)

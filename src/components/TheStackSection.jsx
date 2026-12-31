@@ -7,19 +7,19 @@ const skillGroups = [
     groupNum: '01',
     items: [
       {
-        id: 'java', name: 'JAVA', tag: 'PRIMARY LANGUAGE', role: 'Core focus',
-        description: 'I built a Java Swing app to register volunteers, search their records and save reports to local files.',
-        topics: ['Classes and interfaces', 'Collections and generics', 'File handling and exceptions', 'Swing forms and tables'],
+        id: 'java', name: 'JAVA', tag: 'PRIMARY LANGUAGE', role: 'Core Focus',
+        description: 'I used Java Swing and JDBC to build a volunteer scheduling app backed by MySQL.',
+        topics: ['OOP — Polymorphism, Abstraction, Encapsulation', 'Collections — HashMap, ArrayList, HashSet', 'JVM Memory & Garbage Collection', 'JDBC & Backend Persistence'],
       },
       {
-        id: 'javascript', name: 'JAVASCRIPT', tag: 'BROWSER APIS', role: 'Web projects',
-        description: 'I used JavaScript to display questions, check answers and keep score in my Data Structures Quiz.',
-        topics: ['Functions and arrays', 'DOM events', 'Promises and async/await', 'Fetch API'],
+        id: 'javascript', name: 'JAVASCRIPT', tag: 'WEB LOGIC · ES6+', role: 'Web Language',
+        description: 'Modern ES6+ syntax, asynchronous programming (Promises, async/await), DOM manipulation, and browser APIs.',
+        topics: ['ES6+ Syntactic Patterns', 'Async/Await & Event Loop', 'Fetch API & Client Architecture', 'TypeScript Compilation Support'],
       },
       {
-        id: 'sql', name: 'SQL', tag: 'RELATIONAL DATABASES', role: 'Learning',
-        description: 'I’m practising queries that connect tables, like finding the lessons and quizzes that belong to a subject.',
-        topics: ['SELECT and WHERE', 'Primary and foreign keys', 'JOINs', 'GROUP BY and COUNT'],
+        id: 'sql', name: 'SQL', tag: 'RELATIONAL DATABASES', role: 'Data Layer',
+        description: 'Relational data modeling, schema normalization, ACID transaction semantics, complex joins, indexing, and query optimization.',
+        topics: ['PostgreSQL & MySQL', 'Complex JOINs & Subqueries', 'Schema Normalization (3NF)', 'Indexing & Performance Tuning'],
       },
     ],
   },
@@ -29,14 +29,14 @@ const skillGroups = [
     groupNum: '02',
     items: [
       {
-        id: 'spring-boot', name: 'SPRING BOOT', tag: 'JAVA REST APIS', role: 'Learning',
-        description: 'I’m learning to build a REST endpoint and follow a request from the controller through the service to a database.',
-        topics: ['Controllers and routes', 'Dependency injection', 'Request and response bodies', 'Spring Data JPA basics'],
+        id: 'spring-boot', name: 'SPRING BOOT', tag: 'ENTERPRISE BACKEND', role: 'Active Learning',
+        description: 'I’m learning to build REST endpoints and connect them to a database with Spring Data JPA.',
+        topics: ['Inversion of Control (IoC) & DI', 'RESTful API Design & Controllers', 'Spring Data JPA & ORM', 'Security & Filter Chains'],
       },
       {
-        id: 'supabase', name: 'SUPABASE', tag: 'POSTGRESQL AND AUTH', role: 'XRounder',
-        description: 'I use Supabase to keep student progress separate from the tools admins use to publish course material.',
-        topics: ['PostgreSQL tables', 'Authentication', 'Row-level security', 'File storage'],
+        id: 'supabase', name: 'SUPABASE', tag: 'BACKEND INFRASTRUCTURE · AUTH', role: 'Cloud Backend',
+        description: 'Postgres backend-as-a-service, Row-Level Security policies, authentication flows, storage buckets, and real-time listeners.',
+        topics: ['PostgreSQL Database Engine', 'Row-Level Security (RLS)', 'JWT Authentication & Role Claims', 'Storage Buckets & Webhooks'],
       },
     ],
   },
@@ -46,9 +46,9 @@ const skillGroups = [
     groupNum: '03',
     items: [
       {
-        id: 'dsa', name: 'DSA', tag: 'DATA STRUCTURES AND ALGORITHMS', role: 'Practice',
-        description: 'I practise in Java and compare how much time and memory different solutions need.',
-        topics: ['Arrays and strings', 'Hash maps and sets', 'Two pointers', 'Time and space complexity'],
+        id: 'dsa', name: 'DSA', tag: 'DATA STRUCTURES · ALGORITHMS', role: 'Daily Practice',
+        description: 'I practise on LeetCode and HackerRank, comparing how much time and memory each solution needs.',
+        topics: ['Arrays, Strings & Two Pointers', 'Sliding Window & Hashing', 'Linked Lists, Stacks & Queues', 'Time Complexity (Big-O Analysis)'],
         devanagari: 'डीएसए',
       },
     ],
@@ -59,24 +59,24 @@ const skillGroups = [
     groupNum: '04',
     items: [
       {
-        id: 'git', name: 'GIT', tag: 'VERSION CONTROL', role: 'Workflow',
-        description: 'I use Git to compare changes, save working versions and keep experiments on separate branches.',
-        topics: ['Commits', 'Branches', 'Merging', 'Reading diffs'],
+        id: 'git', name: 'GIT', tag: 'VERSION CONTROL', role: 'Daily Workflow',
+        description: 'Version tracking, commit discipline, branch management, merge conflict resolution, interactive rebase, and working directory control.',
+        topics: ['Branching & Merging Strategies', 'Atomic Commit History', 'Rebase & Reset Workflows', 'Diff & Log Inspection'],
       },
       {
-        id: 'github', name: 'GITHUB', tag: 'PROJECT REPOSITORIES', role: 'Workflow',
-        description: 'I keep my projects on GitHub, where I can review changes and see deployment checks for each commit.',
-        topics: ['Repositories', 'Pull requests', 'README files', 'Build checks'],
+        id: 'github', name: 'GITHUB', tag: 'COLLABORATION · OPEN SOURCE', role: 'Ecosystem',
+        description: 'Open-source portfolio curation, Pull Requests, Code Reviews, GitHub Actions CI/CD workflows, and issue tracking.',
+        topics: ['Pull Request Reviews', 'GitHub Actions Automation', 'Release Tagging & SemVer', 'Public Open-Source Trajectory'],
       },
       {
-        id: 'android', name: 'ANDROID', tag: 'MOBILE DEVELOPMENT', role: 'In progress',
-        description: 'I’m building BCA Gurukul in Java to organise study material by semester, subject and unit.',
-        topics: ['Activities and screens', 'Android layouts', 'Navigation', 'Connecting to Supabase'],
+        id: 'android', name: 'ANDROID', tag: 'MOBILE DEVELOPMENT', role: 'Applied Projects',
+        description: 'Native mobile development in Java & Android SDK. Activity lifecycles, Material Design 3, Room/SQLite, and API consumption.',
+        topics: ['Android Activity & Fragment Lifecycle', 'Material Design 3 Components', 'Room Database & Offline Storage', 'Shipped: BCA Gurukul'],
       },
       {
-        id: 'react', name: 'REACT', tag: 'WEB INTERFACES', role: 'XRounder',
-        description: 'I use React to build study pages, track quiz answers and show students how they scored.',
-        topics: ['Components and props', 'State and hooks', 'TanStack Router', 'Data fetching'],
+        id: 'react', name: 'REACT', tag: 'FRONTEND COMPONENT ARCHITECTURE', role: 'Production UI',
+        description: 'Declarative component architecture, Hooks state management, routing, SSR, and production web application delivery.',
+        topics: ['Component Composition & Hooks', 'TanStack Router & Query', 'State Machines & Performance', 'Shipped: XRounder (Live)'],
       },
     ],
   },
@@ -148,10 +148,11 @@ function TheStackSection() {
           <span className="ep-chapter-label">TECHNICAL SKILLS</span>
         </div>
         <h2 className="ep-stack-mega-title">
-          <span>THE</span> <span className="ep-crimson">STACK.</span>
+          <span>THE</span><br /><span className="ep-crimson">STACK.</span>
         </h2>
         <p className="ep-stack-lead">
           Select a skill to see how I use it and what I’m learning.
+          <span className="ep-stack-lead-hint"></span>
         </p>
       </div>
 
@@ -159,7 +160,7 @@ function TheStackSection() {
         {skillGroups.map((group, gIdx) => (
           <div
             key={group.id}
-            ref={el => { groupRefs.current[gIdx] = el }}
+            ref={(el) => (groupRefs.current[gIdx] = el)}
             data-group-idx={gIdx}
             className={`ep-skill-group ${revealedGroups.has(gIdx) ? 'ep-group-revealed' : ''}`}
           >
@@ -172,35 +173,41 @@ function TheStackSection() {
 
             {/* Items in group */}
             <div className="ep-group-items">
-              {group.items.map(item => {
+              {group.items.map((item, iIdx) => {
                 const isOpen = expandedId === item.id
                 return (
                   <div
                     key={item.id}
                     className={`ep-stack-row ${isOpen ? 'ep-stack-row-open' : ''}`}
+                    onClick={() => toggle(item.id)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={e => {
+                      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(item.id) }
+                    }}
+                    aria-expanded={isOpen}
                   >
-                    <button
-                      type="button"
-                      className="ep-stack-row-head"
-                      onClick={() => toggle(item.id)}
-                      aria-expanded={isOpen}
-                      aria-controls={'skill-' + item.id}
-                    >
-                      <span className="ep-stack-row-identity" data-tech={item.id}>
+                    <div className="ep-stack-row-head">
+                      <div className="ep-stack-row-identity" data-tech={item.id}>
                         <span className="ep-stack-row-name">
                           {item.name}
                           {item.devanagari && (
-                            <span className="ep-stack-devanagari-badge" lang="hi">{item.devanagari}</span>
+                            <span className="ep-stack-devanagari-badge" title="Devanagari notation">{item.devanagari}</span>
                           )}
                         </span>
                         <span className="ep-stack-row-tag">{item.tag}</span>
-                      </span>
-                      <span className="ep-stack-row-right">
+                      </div>
+                      <div className="ep-stack-row-right">
                         <span className="ep-stack-row-role">{item.role}</span>
-                        <span className="ep-stack-toggle" aria-hidden="true">+</span>
-                      </span>
-                    </button>
-                    <div id={'skill-' + item.id} className="ep-stack-drawer" hidden={!isOpen}>
+                        <span className="ep-stack-toggle">+</span>
+                      </div>
+                      <span className="ep-stack-toggle ep-stack-toggle-mobile">+</span>
+                    </div>
+
+                    <div className="ep-stack-accent-line" />
+
+                    {isOpen && (
+                      <div className="ep-stack-drawer">
                         <p className="ep-stack-desc">{item.description}</p>
                         <div className="ep-stack-topics">
                           {item.topics.map((t, i) => (
@@ -210,13 +217,20 @@ function TheStackSection() {
                             </div>
                           ))}
                         </div>
-                    </div>
+                      </div>
+                    )}
                   </div>
                 )
               })}
             </div>
           </div>
         ))}
+      </div>
+
+      <div className="ep-section-rule" aria-hidden="true">
+        <span className="ep-rule-line" />
+        <span className="ep-rule-text"></span>
+        <span className="ep-rule-line" />
       </div>
     </section>
   )

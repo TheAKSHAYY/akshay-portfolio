@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { profile } from '../data/site'
+import '../postcard.css'
 
 const localTime = new Intl.DateTimeFormat('en-US', {
   timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit',
@@ -136,8 +137,17 @@ function ContactActions() {
 }
 
 export default function TheLastFrameSection() {
+  const contact = useRef(null)
+
+  useEffect(() => {
+    // A direct postcard link can load before React mounts the footer.
+    if (window.location.hash === '#contact' && window.scrollY === 0) {
+      contact.current.scrollIntoView({ behavior: 'instant' })
+    }
+  }, [])
+
   return (
-    <footer id="contact" aria-label="06 — Contact" className="post-office">
+    <footer ref={contact} id="contact" aria-label="06 — Contact" className="post-office">
       <div className="ep-grain" aria-hidden="true" />
       <div className="post-inner">
         <div className="post-heading">

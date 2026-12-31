@@ -58,7 +58,7 @@ function ThePersonSection() {
           <div className="ep-archival-strip">
             <span className="ep-strip-item">AKSHAY SHARMA</span>
             <span className="ep-strip-sep">·</span>
-            <span className="ep-strip-item">BCA · 2027</span>
+            <span className="ep-strip-item">BCA STUDENT</span>
             <span className="ep-strip-sep">·</span>
             <span className="ep-strip-item">INDIA</span>
           </div>
@@ -71,10 +71,10 @@ function ThePersonSection() {
 
           <div className="ep-person-bio-cols">
             <p className="ep-person-body">
-              I’m Akshay, a BCA student in Bareilly graduating in 2027. I build web tools and study backend development with Java and SQL.
+              I’m a third-year BCA student in Bareilly. My favourite part of building software is working out how to store, query and serve the data behind it.
             </p>
             <p className="ep-person-body">
-              I built <a href="https://www.xrounder.in/">XRounder ↗</a> so BCA students can choose their semester and find the right notes, quizzes and past papers in one place.
+              I built <a href="https://xrounder.in/">XRounder ↗</a> so BCA students can choose their semester and find the right notes, quizzes and past papers in one place.
             </p>
 
           </div>
@@ -84,15 +84,15 @@ function ThePersonSection() {
             <ul className="ep-focus-list">
               <li><span className="ep-focus-bullet">—</span> Learning to build REST APIs with Java and Spring Boot</li>
               <li><span className="ep-focus-bullet">—</span> Practising DSA and comparing solutions for speed and memory use</li>
-              <li><span className="ep-focus-bullet">—</span> Practising SQL joins and grouping data for reports</li>
+              <li><span className="ep-focus-bullet">—</span> Exploring how databases and APIs fit together in system design</li>
               <li><span className="ep-focus-bullet">—</span> Building the BCA Gurukul app</li>
             </ul>
           </div>
 
           <div className="ep-destination-card">
-            <span className="ep-dest-label">CAREER GOAL</span>
-            <span className="ep-dest-title">Software developer</span>
-            <span className="ep-dest-sub">Java · Backend development · SQL</span>
+            <span className="ep-dest-label">DESTINATION</span>
+            <span className="ep-dest-title">SOFTWARE DEVELOPER / SDE</span>
+            <span className="ep-dest-sub">Java · Backend · Systems Architecture</span>
           </div>
         </div>
       </div>
